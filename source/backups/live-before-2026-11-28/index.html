@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>Your Name · Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip the intro</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="#hero"><span class="mark" aria-hidden="true">+</span><span>Your Name<small>Your role</small></span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#topics">Topics</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill touch" href="#contact">Get in touch <span class="arrow" aria-hidden="true">›</span></a>
+  </header>
+
+  <main>
+    <section id="hero" aria-label="Introduction">
+      <div class="stage">
+        <canvas id="c" aria-hidden="true"></canvas>
+
+        <article class="block" id="s1">
+          <div class="still" aria-hidden="true"></div>
+          <div class="copy">
+            <p class="chip">Your Name · Your handle</p>
+            <h1>Your first headline that <em>stands out.</em></h1>
+            <p>One line about what you do and who you do it for.</p>
+          </div>
+        </article>
+
+        <article class="block" id="s2">
+          <div class="still" aria-hidden="true"></div>
+          <div class="copy">
+            <p class="chip">Reach</p>
+            <h2>A second line about <em>your impact.</em></h2>
+            <p>A short sentence with a fact about your work that you can back up.</p>
+          </div>
+        </article>
+
+        <article class="block" id="s3">
+          <div class="still" aria-hidden="true"></div>
+          <div class="copy">
+            <p class="chip">Right now</p>
+            <h2>What you are building <em>today.</em></h2>
+            <p>One or two sentences about your current focus.</p>
+            <a class="pill cta" href="#contact">Work with me <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <aside class="index" aria-hidden="true">
+          <p>Based in<b>Your city</b></p>
+          <p>Focus<b>Your speciality</b></p>
+          <p>Status<b>Open to work</b></p>
+        </aside>
+        <p class="cue" aria-hidden="true">Scroll<span></span></p>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="pin">
+        <div class="head reveal">
+          <p class="eyebrow">Work</p>
+          <h2 id="work-h">Selected <em>work.</em></h2>
+        </div>
+        <ul class="cards">
+          <li><div class="thumb t1"></div><h3>Project one</h3><p>What it is, in one line.</p><a href="#contact">Ask about project one</a></li>
+          <li><div class="thumb t2"></div><h3>Project two</h3><p>What it is, in one line.</p><a href="#contact">Ask about project two</a></li>
+          <li><div class="thumb t3"></div><h3>Project three</h3><p>What it is, in one line.</p><a href="#contact">Ask about project three</a></li>
+          <li><div class="thumb t4"></div><h3>Project four</h3><p>What it is, in one line.</p><a href="#contact">Ask about project four</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="statement">
+        <div class="hold">
+          <h2 id="about-h" class="eyebrow">About</h2>
+          <p class="lit">A short bio goes here. Say who you are, what you have made, and the kind of work you want next. <em>Make the last line the one people remember.</em></p>
+        </div>
+      </div>
+
+      <div id="topics" class="panel">
+        <div class="head reveal">
+          <p class="eyebrow">Topics</p>
+          <h2>Skills I <em>bring.</em></h2>
+        </div>
+        <ul class="bento">
+          <li class="reveal big"><h3>Skill one</h3><p>Your strongest skill, with one line on how you use it.</p></li>
+          <li class="reveal"><h3>Skill two</h3><p>One line on what you can do with it.</p></li>
+          <li class="reveal"><h3>Skill three</h3><p>One line on what you can do with it.</p></li>
+          <li class="reveal"><h3>Skill four</h3><p>One line on what you can do with it.</p></li>
+          <li class="reveal"><h3>Skill five</h3><p>One line on what you can do with it.</p></li>
+          <li class="reveal wide"><h3>Tools</h3><p>The software and tools you use most.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="panel" aria-labelledby="contact-h">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-h">Let’s make something <em>worth hearing about.</em></h2>
+        <a class="pill big" href="mailto:you@example.com">you@example.com <span class="arrow" aria-hidden="true">↗</span></a>
+        <ul class="links">
+          <li><a href="https://example.com/linkedin">LinkedIn (placeholder)</a></li>
+          <li><a href="https://example.com/github">GitHub (placeholder)</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

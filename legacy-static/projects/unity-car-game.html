@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>3D Car Game in Unity · Yashraj Garnayak</title>
+  <meta name="description" content="A 3D driving game in Unity, built with Claude through the Model Context Protocol while I learned Unity.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Personal project · 2026</p>
+      <h1 id="title">3D Car Game in Unity</h1>
+      <p class="tagline">A 3D driving game in Unity, built with Claude through the Model Context Protocol while I learned Unity.</p>
+      <h2 class="sr">Skills used</h2>
+      <ul class="badges"><li><span class="medal" aria-hidden="true"><b>U</b></span><span>Unity</span></li><li><span class="medal" aria-hidden="true"><b>C#</b></span><span>C#</span></li><li><span class="medal" aria-hidden="true"><b>MC</b></span><span>Claude and MCP</span></li><li><span class="medal" aria-hidden="true"><b>IS</b></span><span>Unity Input System</span></li><li><span class="medal" aria-hidden="true"><b>UI</b></span><span>Unity UI</span></li><li><span class="medal" aria-hidden="true"><b>RP</b></span><span>Universal Render Pipeline</span></li></ul>
+      <p class="actions"><a class="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a><a class="pill ghost" href="https://github.com/Yashraj-Garnayak/Car_game_unity_project">View on GitHub <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="visual" aria-labelledby="visual-h">
+      <p class="eyebrow">Video walkthrough</p>
+      <h2 id="visual-h">One race, step by step.</h2>
+      <p class="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
+      <div class="player glass" data-seconds="4">
+        <div class="screen"><ol class="flow"><li><span class="orb" aria-hidden="true">1</span><b>Keyboard input</b><span class="say">PlayerDriver reads the keys and sends throttle, steering and nitro to the car.</span></li><li><span class="orb" aria-hidden="true">2</span><b>Car physics</b><span class="say">CarController applies suspension rays, grip, drift and nitro each physics step.</span></li><li><span class="orb" aria-hidden="true">3</span><b>Race state</b><span class="say">RaceManager moves from countdown to racing and counts each car&#x27;s laps.</span></li><li><span class="orb" aria-hidden="true">4</span><b>AI driving</b><span class="say">AIDriver steers along the racing line and brakes for corners.</span></li><li><span class="orb" aria-hidden="true">5</span><b>Finish</b><span class="say">The first car to complete the set laps is the winner.</span></li></ol><p class="caption" aria-live="polite"></p></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="play" aria-label="Play">▶</button>
+          <button type="button" class="next" aria-label="Next step">›</button>
+          <div class="segments"><button type="button" class="seg" aria-label="Step 1: Keyboard input"><i></i></button><button type="button" class="seg" aria-label="Step 2: Car physics"><i></i></button><button type="button" class="seg" aria-label="Step 3: Race state"><i></i></button><button type="button" class="seg" aria-label="Step 4: AI driving"><i></i></button><button type="button" class="seg" aria-label="Step 5: Finish"><i></i></button></div>
+          <span class="count" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="eyebrow">Overview</p>
+      <h2 id="about-h">What it <em>is.</em></h2>
+      <div class="prose"><p>This is a 3D driving game made in Unity. I built it by driving Unity through Claude and the Model Context Protocol (MCP), while I was learning Unity. I built on the Blender modelling skills from my Bachelor&#x27;s degree.</p><p>The game is a race between a player car and an AI rival on a closed track. Each car uses a raycast-based arcade controller with suspension rays, grip, drift and nitro. A race manager runs the race from menu and countdown to racing and finish, with two laps by default.</p><p>The car models and textures are third-party assets. The game&#x27;s scripts are in Assets/Game/Scripts.</p></div>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <p class="eyebrow">Inside</p>
+      <h2 id="how-h">How it <em>works.</em></h2>
+      <ol class="how"><li class="glass"><h3>Car controller</h3><p>CarController.cs is an arcade car built on a Rigidbody. Four suspension rays keep the wheels on the track, and the script handles grip, drift and nitro.</p></li><li class="glass"><h3>Player input</h3><p>PlayerDriver.cs reads the keyboard with Unity&#x27;s Input System. W and S or the arrow keys control throttle, A and D or the arrows steer, space is the handbrake, left shift is nitro and R resets the car.</p></li><li class="glass"><h3>AI driver</h3><p>AIDriver.cs follows the racing line with pure pursuit. It brakes before corners, based on the safe speed for each corner.</p></li><li class="glass"><h3>Track and race</h3><p>Track.cs stores the closed racing line and a safe speed for each point, based on the radius of the curve. RaceManager.cs moves the race through the states Menu, Countdown, Racing, Paused and Finished.</p></li><li class="glass"><h3>Camera and HUD</h3><p>ChaseCamera.cs has three camera views and shakes the view on impacts. RaceUI.cs builds the HUD and menus in code, so no UI prefab is needed.</p></li></ol>
+    </section>
+
+    <section aria-labelledby="files-h">
+      <p class="eyebrow">Files</p>
+      <h2 id="files-h">File <em>hierarchy.</em></h2>
+      <p class="lead">Shortened: the car, track and texture asset folders are collapsed and their file names are not listed; lock files are left out.</p>
+      <div class="explorer glass">
+        <p class="bar"><i></i><i></i><i></i>unity-car-game/</p>
+        <div class="tree" tabindex="0" role="group" aria-label="File list"><ul><li><span class="file">.gitignore</span></li><li><details open><summary><span class="dir">Assets/</span></summary><ul><li><span class="dir">Cars/</span> <span class="note">Third-party car model and texture assets</span></li><li><span class="dir">DriftTrack/</span> <span class="note">Track assets: 42 files</span></li><li><details><summary><span class="dir">Game/</span></summary><ul><li><span class="dir">Materials/</span> <span class="note">14 files</span></li><li><span class="dir">Prefabs/</span> <span class="note">4 files</span></li><li><details><summary><span class="dir">Scripts/</span></summary><ul><li><span class="file">AIDriver.cs</span> <span class="note">AI driver on the racing line</span></li><li><span class="file">CarController.cs</span> <span class="note">Arcade car: suspension, grip, drift, nitro</span></li><li><span class="file">ChaseCamera.cs</span> <span class="note">Chase camera views and shake</span></li><li><span class="file">PlayerDriver.cs</span> <span class="note">Keyboard input for the player car</span></li><li><span class="file">RaceManager.cs</span> <span class="note">Race states, laps and winner</span></li><li><span class="file">RaceUI.cs</span> <span class="note">HUD and menus built in code</span></li><li><span class="file">Track.cs</span> <span class="note">Racing line and safe speeds</span></li></ul></details></li><li><span class="dir">Textures/</span> <span class="note">4 files</span></li><li><span class="file">RaceVolume.asset</span></li></ul></details></li><li><span class="file">InputSystem_Actions.inputactions</span> <span class="note">Input action bindings</span></li><li><span class="file">Readme.asset</span></li><li><details><summary><span class="dir">Scenes/</span></summary><ul><li><span class="file">SampleScene.unity</span> <span class="note">Scene file</span></li></ul></details></li><li><span class="dir">Settings/</span> <span class="note">Render pipeline and quality settings: 14 files</span></li><li><span class="dir">TutorialInfo/</span> <span class="note">Unity package files: 18 files</span></li></ul></details></li><li><details open><summary><span class="dir">Packages/</span></summary><ul><li><span class="file">manifest.json</span> <span class="note">Unity package list</span></li></ul></details></li><li><span class="dir">ProjectSettings/</span> <span class="note">Unity project settings files</span></li></ul></div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="glass" href="two-tier-flask.html"><small>Previous project</small>Two-Tier Flask App with Docker and Jenkins CI/CD</a>
+      <a class="glass" href="matrix-cryptography.html"><small>Next project</small>Cryptography with matrices</a>
+    </nav>
+  </main>
+</body>
+</html>

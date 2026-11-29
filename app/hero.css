@@ -1,0 +1,100 @@
+/* The hero. Back to front: the name (the h1), then the transparent canvas with the bust, then the role.
+   Without JavaScript or with reduced motion a still picture takes the canvas's place. */
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 20rem; overflow: hidden; background: var(--bg); --name-size: min(13.5vw, 21.5vh); }
+
+.name { position: absolute; left: 0; right: 0; top: 10vh; text-align: center;
+  color: #ffc21a; font-family: var(--serif), Georgia, serif; font-size: var(--name-size); font-weight: 900; font-variation-settings: 'opsz' 8; line-height: .82; letter-spacing: -.01em; text-transform: uppercase; }
+.name span { display: block; white-space: nowrap; }
+
+#hero canvas { display: none; }
+.stage canvas, .still { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.still { object-fit: cover; }
+/* the engine places its picture the same way (LAND in lib/hero-engine.js) */
+@media (orientation: landscape) {
+  .still { transform-origin: 50% 100%; scale: .92; translate: -6.5vw 0; }
+}
+
+.role { position: absolute; right: 2.75vw; bottom: 14.5vh; width: min-content; text-align: left;
+  color: #f2f2f5; font: 600 min(3.4vw, 5.4vh)/.92 var(--serif), Georgia, serif;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 0 18px rgb(0 0 0 / .85), 0 0 40px rgb(0 0 0 / .7); }
+.role::before { content: ""; display: block; width: 2.3em; height: 3px; margin-bottom: .55em; background: var(--gold); }
+.cue { display: none; }
+
+/* ---------- the text beside the moving rope. Default (no JavaScript or reduced motion): stacked below the hero ---------- */
+.beats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 2rem 3rem; padding: 6rem 8vw 3rem; }
+.beats .index { display: none; }
+#hero .copy h2 { font-size: clamp(2.25rem, 4.1vw, 4rem); font-weight: 500; line-height: 1.02; letter-spacing: -.035em; margin: .9rem 0 1.1rem; overflow-wrap: anywhere; }
+.copy p:not(.chip) { max-width: 32ch; }
+.cta { margin-top: 1.5rem; }
+@media (max-width: 760px) {
+  .beats { grid-template-columns: 1fr; padding-inline: 1.25rem; }
+}
+
+/* scroll-driven mode, switched on by lib/hero-engine.js */
+html.scrub #hero { height: 700vh; }
+html.scrub .stage { position: sticky; top: 0; min-height: 0; }
+html.scrub #hero canvas { display: block; }
+html.scrub .still { display: none; }
+html.scrub .cue { display: grid; justify-items: center; gap: .75rem; position: absolute; left: 3.8vw; bottom: 5vh; color: var(--gold); font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; transition: opacity .4s; }
+html.scrub .cue span { width: 2px; height: 3.75rem; background: var(--gold); }
+html.scrub.started .cue { opacity: 0; }
+
+/* a second sticky screen over the stage; the negative margin means it adds nothing to the hero */
+html.scrub .beats { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; margin-top: -100vh; margin-top: -100svh; padding: 0; z-index: 1; pointer-events: none; }
+/* soft wash of black so the text stays readable over the cables */
+html.scrub .beats::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .5s; background: linear-gradient(90deg, var(--bg) 10%, rgb(7 7 10 / .86) 30%, transparent 42%); }
+html.scrub.roped .beats::before { opacity: 1; }
+html.scrub .block { position: absolute; left: 6vw; top: 50%; width: min(26rem, max(17rem, 26vw)); translate: 0 -50%; pointer-events: none; }
+html.scrub .block[data-active], html.scrub .block:focus-within { pointer-events: auto; }
+/* each line of text arrives a beat after the one above it */
+html.scrub .copy > * { opacity: 0; transform: translateY(2.5rem); filter: blur(8px); }
+/* only once scrolling has started: otherwise both texts fade out on top of each other as the page loads */
+html.scrub.started .copy > * { transition: opacity .6s, transform .8s cubic-bezier(.2, .7, .1, 1), filter .6s; }
+html.scrub.started .copy > :nth-child(2) { transition-delay: .07s; }
+html.scrub.started .copy > :nth-child(3) { transition-delay: .14s; }
+html.scrub.started .copy > :nth-child(4) { transition-delay: .2s; }
+html.scrub .block[data-active] .copy > *, html.scrub .block:focus-within .copy > * { opacity: 1; transform: none; filter: none; }
+/* opacity, not visibility, so keyboard users can still reach the button */
+html.scrub .block .copy > .cta { opacity: 0; pointer-events: none; }
+html.scrub .block .copy > .cta.on, html.scrub .block .copy > .cta:focus-visible { opacity: 1; pointer-events: auto; }
+html.scrub .beats .index { display: grid; justify-items: end; gap: .75rem; position: absolute; right: 2vw; top: 50%; translate: 0 -50%; text-align: right; font-size: .75rem; opacity: 0; transition: opacity .5s; }
+html.scrub.roped .beats .index { opacity: 1; }
+/* small glass labels */
+html.scrub .index p { padding: .55rem .85rem; border-radius: 1rem; background: rgb(12 12 16 / .62); border: 1px solid rgb(255 255 255 / .14); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+html.scrub .index b { display: block; font-size: .9rem; color: var(--silver); }
+/* the hero's own text steps aside while the glass is up */
+html.scrub.glassing .beats { opacity: 0; transition: opacity .35s; }
+html.glassing .beats .block, html.glassing .beats .block .copy > .cta { pointer-events: none; }
+
+/* portrait: the name high and centred behind the head, the role and the rope text at the bottom */
+@media (orientation: portrait) {
+  .stage { --name-top: 5.75rem; --name-size: min(13vw, 7vh); }
+  .name { top: var(--name-top); }
+  .role { right: 1.25rem; bottom: 2rem; font-size: clamp(1.5rem, 7vw, 2.75rem); }
+  html.scrub .cue { display: none; }
+  html.scrub .block { left: 1.25rem; right: 1.25rem; width: auto; top: auto; bottom: 2rem; translate: none; }
+  html.scrub .beats .index { display: none; }
+  html.scrub .beats::before { background: linear-gradient(0deg, var(--bg) 22%, rgb(7 7 10 / .82) 38%, transparent 52%); }
+}
+/* the menu takes two rows here (globals.css), so the name starts lower */
+@media (orientation: portrait) and (max-width: 760px) {
+  .stage { --name-top: 8.5rem; }
+}
+@media (max-width: 900px) {
+  html.scrub .beats .index { display: none; }
+}
+@media (max-height: 500px) {
+  html.scrub .cue, html.scrub .beats .index { display: none; }
+  html.scrub .block { top: auto; bottom: 1rem; translate: none; width: min(22rem, 40vw); }
+  html.scrub #hero .copy h2 { font-size: 1.6rem; margin: .4rem 0 .5rem; }
+  html.scrub .copy p:not(.chip) { font-size: .875rem; }
+  html.scrub .cta { margin-top: .5rem; }
+}
+/* short, wide screens: the wash reaches further */
+@media (max-height: 500px) and (orientation: landscape) {
+  html.scrub .beats::before { background: linear-gradient(90deg, var(--bg) 24%, rgb(7 7 10 / .9) 45%, transparent 54%); }
+}
+/* short portrait screens keep the full width for the text */
+@media (max-height: 500px) and (orientation: portrait) {
+  html.scrub .block { width: auto; }
+}

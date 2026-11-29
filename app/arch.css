@@ -1,0 +1,65 @@
+/* Request-flow illustration around the skill keyboard (components/ArchDiagram.jsx). */
+.arch { --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; width: 100%; max-width: 82rem; margin-inline: auto; }
+.arch-stage { position: relative; }
+/* wires sit above the VPC outlines and below every node */
+.arch-wires { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.arch-wire { fill: none; stroke: #d6d7dc; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1 5; opacity: .38; transition: stroke .4s, opacity .4s; }
+.arch-wire[data-spare] { opacity: 0; transition: stroke .4s, opacity .3s; }
+.arch-wire[data-spare][data-on] { opacity: .38; }
+.arch-wire[data-lit] { stroke: #ffc21a; stroke-width: 1.6; opacity: .95; }
+.arch-wire[data-spare][data-lit] { opacity: .95; }
+.arch-dot { fill: #d6d7dc; }
+.arch-packet.gold { filter: drop-shadow(0 0 4px rgb(255 194 26 / .8)); }
+.arch-packet.gold .arch-dot { fill: #ffc21a; }
+
+.arch-users { display: grid; grid-template-columns: minmax(0, 1fr) min(660px, 46vw) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
+.arch-me { position: relative; z-index: 2; min-width: 0; }
+
+.arch-node { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .4rem; min-width: 0; padding: .3rem .5rem; background: #07070a; border: 1px solid #26262e; border-radius: 6px; color: #d6d7dc; font: 500 .72rem/1.25 var(--mono); text-align: center; transition: border-color .25s, box-shadow .25s, color .25s, opacity .3s; }
+.arch-node[data-lit] { border-color: #ffc21a; color: #ffc21a; box-shadow: 0 0 18px -6px #ffc21a; }
+.arch-cube { flex: none; width: 14px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; opacity: .75; }
+
+.arch-user { flex-direction: column; justify-self: center; width: min(100%, 11rem); padding: .8rem .5rem; cursor: pointer; }
+.arch-user .arch-cube { width: 28px; height: 32px; stroke-width: .7; }
+.arch-user small { color: #a3a5ae; font-size: .65rem; }
+.arch-user:hover { border-color: #d6d7dc; }
+/* a lit node (keyboard) is not a button: only its outline shows */
+.arch-me[data-lit] { filter: drop-shadow(0 0 10px rgb(255 194 26 / .25)); }
+
+.arch-entry { display: flex; justify-content: center; padding-block: 1.4rem 2.2rem; }
+.arch-entry .arch-node { min-width: 12rem; min-height: 2.25rem; }
+
+.arch-vpcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.arch-vpc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); column-gap: clamp(.9rem, 2.4vw, 2.25rem); align-items: start; padding: .85rem .8rem .5rem; border: 1px dashed #3a3a45; border-radius: 12px; }
+.arch-vpc > .arch-node { min-height: 3.5rem; flex-direction: column; }
+.arch-asg { display: grid; gap: .4rem; padding: .35rem; border: 1px solid #26262e; border-radius: 8px; }
+.arch-asg p { color: #a3a5ae; font: .62rem/1.2 var(--mono); text-align: center; }
+.arch-asg .arch-node { min-height: 2rem; }
+.arch-asg .arch-node:last-child { opacity: 0; }
+.arch-asg .arch-node:last-child[data-on], .arch-asg .arch-node:last-child[data-lit] { opacity: 1; }
+.arch-stores { display: grid; gap: .65rem; }
+.arch-stores .arch-node { min-height: 2.25rem; }
+.arch-stores .arch-node:last-child { border-radius: 6px 6px 12px 12px; }
+.arch-name { grid-column: 1 / -1; margin-top: .45rem; color: #ffc21a; font: 700 .65rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+.arch-caption { margin-top: .6rem; color: #a3a5ae; font: .7rem/1.4 var(--mono); text-align: center; text-wrap: balance; }
+
+@media (max-width: 899px) {
+  .arch-users { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "left right" "me me"; gap: 1rem .75rem; }
+  .arch-left { grid-area: left; }
+  .arch-right { grid-area: right; }
+  .arch-me { grid-area: me; }
+  .arch-user { flex-direction: row; width: min(100%, 11rem); min-height: 2.75rem; padding: .4rem; font-size: .65rem; }
+  .arch-user .arch-cube { width: 14px; height: 16px; stroke-width: 1; }
+  .arch-user small { display: none; }
+  .arch-entry { padding-block: 1.75rem 2rem; }
+  .arch-vpcs { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .arch-vpc { column-gap: clamp(.9rem, 5vw, 2.5rem); padding-inline: .6rem; }
+  .arch-node { padding-inline: .25rem; font-size: .625rem; }
+  .arch-asg p, .arch-name { font-size: .625rem; }
+  .arch-asg .arch-cube { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-wire, .arch-node { transition: none; }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>Predictive CDN Cache Simulator · Yashraj Garnayak</title>
+  <meta name="description" content="A cache simulator that replays real CDN traffic to compare simple cache rules with a machine-learning policy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Solo project · 11/2026 to present</p>
+      <h1 id="title">Predictive CDN Cache Simulator</h1>
+      <p class="tagline">A cache simulator that replays real CDN traffic to compare simple cache rules with a machine-learning policy.</p>
+      <h2 class="sr">Skills used</h2>
+      <ul class="badges"><li><span class="medal" aria-hidden="true"><b>Py</b></span><span>Python</span></li><li><span class="medal" aria-hidden="true"><b>sk</b></span><span>scikit-learn</span></li><li><span class="medal" aria-hidden="true"><b>FA</b></span><span>FastAPI</span></li><li><span class="medal" aria-hidden="true"><b>WS</b></span><span>WebSockets</span></li><li><span class="medal" aria-hidden="true"><b>D3</b></span><span>D3</span></li><li><span class="medal" aria-hidden="true"><b>PT</b></span><span>pytest</span></li><li><span class="medal" aria-hidden="true"><b>DK</b></span><span>Docker</span></li><li><span class="medal" aria-hidden="true"><b>DC</b></span><span>Docker Compose</span></li><li><span class="medal" aria-hidden="true"><b>PG</b></span><span>PostgreSQL on Azure (basic)</span></li></ul>
+      <p class="actions"><a class="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a><a class="pill ghost" href="https://github.com/Yashraj-Garnayak/predictive-cdn-cache">View on GitHub <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="visual" aria-labelledby="visual-h">
+      <p class="eyebrow">Video walkthrough</p>
+      <h2 id="visual-h">How one run works.</h2>
+      <p class="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
+      <div class="player glass" data-seconds="4">
+        <div class="screen"><ol class="flow"><li><span class="orb" aria-hidden="true">1</span><b>Load traffic</b><span class="say">Hourly request counts are read from PostgreSQL, or from a CSV file when PGHOST is not set.</span></li><li><span class="orb" aria-hidden="true">2</span><b>Train model</b><span class="say">The first half of the hours trains the popularity model.</span></li><li><span class="orb" aria-hidden="true">3</span><b>Apply policies</b><span class="say">LRU, LFU, Predictive and Hybrid each handle the same requests.</span></li><li><span class="orb" aria-hidden="true">4</span><b>Count hits</b><span class="say">A request is a hit if the object is already cached, otherwise it is a miss.</span></li><li><span class="orb" aria-hidden="true">5</span><b>Show results</b><span class="say">The dashboard receives hit rates and predictions over a WebSocket.</span></li></ol><p class="caption" aria-live="polite"></p></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="play" aria-label="Play">▶</button>
+          <button type="button" class="next" aria-label="Next step">›</button>
+          <div class="segments"><button type="button" class="seg" aria-label="Step 1: Load traffic"><i></i></button><button type="button" class="seg" aria-label="Step 2: Train model"><i></i></button><button type="button" class="seg" aria-label="Step 3: Apply policies"><i></i></button><button type="button" class="seg" aria-label="Step 4: Count hits"><i></i></button><button type="button" class="seg" aria-label="Step 5: Show results"><i></i></button></div>
+          <span class="count" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="eyebrow">Overview</p>
+      <h2 id="about-h">What it <em>is.</em></h2>
+      <div class="prose"><p>A content delivery network (CDN) keeps copies of popular files on servers close to users. Each server has little room, so it must decide what to keep. This project tests those decisions. I built it as a solo project, starting in 11/2026.</p><p>The simulator replays real Meta CDN request traces from three edge clusters, about 57 million requests in total, through four cache policies: LRU, LFU, Predictive and Hybrid. The Predictive and Hybrid policies use a scikit-learn model that guesses which objects will be requested next.</p><p>LRU, which keeps the most recently used items, was a strong baseline. The Hybrid policy, which adds model picks, raised the hit rate by 0.2 to 0.4 points in all three regions. A FastAPI server with WebSockets drives a live dashboard.</p></div>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <p class="eyebrow">Inside</p>
+      <h2 id="how-h">How it <em>works.</em></h2>
+      <ol class="how"><li class="glass"><h3>Replay</h3><p>The simulator replays traffic hour by hour through all four policies side by side. Each policy sees the same requests.</p></li><li class="glass"><h3>Cache rules</h3><p>src/pcache/policies.py holds the four rules. LRU drops the least recently used item. LFU drops the item with the fewest requests ever.</p></li><li class="glass"><h3>Prediction model</h3><p>The model is a scikit-learn gradient-boosting regressor. It estimates each object&#x27;s requests for the next hour from 8 clues, such as requests 1, 2, 3, 6 and 24 hours ago.</p></li><li class="glass"><h3>Hybrid policy</h3><p>Hybrid uses LRU for 90% of the slots. It reserves 10% for the model&#x27;s top predictions that the LRU part does not already hold.</p></li><li class="glass"><h3>Fair test</h3><p>The first half of the hours trains the model. All hit rates are measured only on the second, held-out half.</p></li></ol>
+    </section>
+
+    <section aria-labelledby="files-h">
+      <p class="eyebrow">Files</p>
+      <h2 id="files-h">File <em>hierarchy.</em></h2>
+      <p class="lead">Shortened: the report folders are collapsed and the test files are counted, not listed. Lock files and .DS_Store are left out.</p>
+      <div class="explorer glass">
+        <p class="bar"><i></i><i></i><i></i>predictive-cdn-cache/</p>
+        <div class="tree" tabindex="0" role="group" aria-label="File list"><ul><li><span class="file">.dockerignore</span></li><li><span class="file">.env.example</span> <span class="note">Example settings names only, no values</span></li><li><span class="file">.gitignore</span></li><li><span class="file">Dockerfile</span> <span class="note">Two-stage build; the app runs as a non-root user</span></li><li><span class="file">README.md</span> <span class="note">Setup, usage and API overview</span></li><li><span class="file">docker-compose.yml</span> <span class="note">Runs the app with a local data folder</span></li><li><span class="file">pyproject.toml</span> <span class="note">Package and dependency list</span></li><li><details open><summary><span class="dir">api/</span></summary><ul><li><span class="file">__init__.py</span></li><li><span class="file">content.py</span> <span class="note">Shapes the data the page shows</span></li><li><span class="file">main.py</span> <span class="note">FastAPI server: routes and WebSocket</span></li></ul></details></li><li><details open><summary><span class="dir">docs/</span></summary><ul><li><span class="file">DASHBOARD_GUIDE.md</span> <span class="note">Guide to the dashboard</span></li><li><span class="file">HOW_IT_WORKS.md</span> <span class="note">Plain-language explanation of the project</span></li><li><span class="file">data-sources.md</span> <span class="note">How to add a new data source</span></li></ul></details></li><li><span class="dir">reports/</span> <span class="note">Metrics CSV files and charts from runs (31 files)</span></li><li><details open><summary><span class="dir">scripts/</span></summary><ul><li><span class="file">__init__.py</span></li><li><span class="file">experiment.py</span></li><li><span class="file">prepare_cachemon.py</span> <span class="note">Prepares the Meta CDN trace files</span></li><li><span class="file">prepare_wikipedia.py</span> <span class="note">Downloads Wikipedia hourly pageviews</span></li></ul></details></li><li><details open><summary><span class="dir">src/</span></summary><ul><li><details><summary><span class="dir">pcache/</span></summary><ul><li><span class="file">__init__.py</span></li><li><span class="file">cli.py</span> <span class="note">The pcache command-line tool</span></li><li><span class="file">data.py</span></li><li><span class="file">db.py</span></li><li><span class="file">features.py</span> <span class="note">Inputs for the prediction model</span></li><li><span class="file">model.py</span> <span class="note">Popularity forecaster</span></li><li><span class="file">policies.py</span> <span class="note">Cache policies with one shared interface</span></li><li><span class="file">prefetch_model.py</span></li><li><span class="file">report.py</span></li><li><span class="file">simulator.py</span></li><li><span class="file">sources.py</span> <span class="note">Adapters for data sources</span></li></ul></details></li></ul></details></li><li><span class="dir">tests/</span> <span class="note">12 test files</span></li><li><details open><summary><span class="dir">web/</span></summary><ul><li><span class="file">index.html</span> <span class="note">Live dashboard page</span></li><li><span class="file">style.css</span></li><li><span class="file">app.js</span></li><li><span class="file">bubbles.js</span> <span class="note">Draggable trending-video bubbles</span></li><li><span class="file">how-it-works.html</span></li><li><span class="file">how-it-works.css</span></li><li><span class="file">how-it-works.js</span></li></ul></details></li></ul></div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="glass" href="portfolio-hero.html"><small>Previous project</small>This portfolio’s hero animation</a>
+      <a class="glass" href="brain1-hackathon.html"><small>Next project</small>Brain1 App Hackathon</a>
+    </nav>
+  </main>
+</body>
+</html>

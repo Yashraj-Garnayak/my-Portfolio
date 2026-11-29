@@ -1,0 +1,51 @@
+/* The Topics panel and its skills keyboard. The diagram around the keyboard is in arch.css. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 900px) {
+  #topics.topics { min-height: 100svh; padding: 5.5rem 4vw 1.25rem; }
+  #topics.topics .head h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+}
+
+#topics .head { margin-bottom: 1rem; }
+.skill-keyboard { position: relative; width: min(660px, 46vw); max-width: 100%; margin-inline: auto; }
+.kb-readout { position: absolute; left: 0; top: 0; z-index: 2; max-width: 100%; min-height: 1.2em; color: var(--silver); font: 500 .75rem/1.2 ui-monospace, "SF Mono", Menlo, monospace; text-align: left; pointer-events: none; }
+.kb-stage { position: relative; display: flex; flex-direction: column; justify-content: center; height: clamp(300px, 40svh, 380px); padding-top: 1.5rem; }
+
+/* the flat keyboard: what shows without JavaScript or WebGL */
+.kb-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; padding: 8px; background: #101014; border: 1px solid rgb(255 194 26 / .45); border-radius: 14px; }
+.kb-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; aspect-ratio: 1; min-width: 0; padding: 0; overflow: hidden; background: var(--cap); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font: 800 .75rem/1 var(--font), system-ui, sans-serif; transition: transform .1s, background .1s, color .1s, border-color .1s; }
+.kb-grid svg { width: 54%; height: 54%; fill: currentColor; }
+.kb-grid svg + span { font-size: .5rem; font-weight: 700; }
+.kb-grid svg:has(+ span) { width: 46%; height: 46%; }
+.kb-grid button:hover, .kb-grid button:focus-visible { border-color: var(--gold); transform: translateY(1px); }
+.kb-grid button[data-lit] { background: var(--gold); color: var(--bg); border-color: var(--gold); transform: translateY(2px); }
+
+/* the 3D keyboard covers the flat one; the real buttons stay focusable but are not seen */
+.kb-canvas { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.kb-canvas canvas { display: block; width: 100%; height: 100%; }
+.is-3d .kb-canvas { visibility: visible; pointer-events: auto; }
+.is-3d .kb-canvas canvas[data-over] { cursor: pointer; }
+.is-3d .kb-grid { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+.kb-switch { position: absolute; right: 0; top: 0; z-index: 3; display: inline-flex; align-items: center; gap: .4rem; min-height: 2rem; padding: .2rem .6rem; background: var(--panel); color: var(--silver); border: 1px solid var(--line); border-radius: 99px; cursor: pointer; font: 500 .72rem/1 var(--font), system-ui, sans-serif; }
+.kb-switch::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #4a3a10; }
+.kb-switch[aria-checked="true"]::before { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+/* in 3D the button is an invisible target over the switch on the case */
+.is-3d .kb-switch { right: auto; width: 48px; height: 48px; padding: 0; transform: translate(-50%, -50%); background: transparent; border-color: transparent; border-radius: 12px; }
+.is-3d .kb-switch::before { content: none; }
+.is-3d .kb-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.kb-names { margin-top: .75rem; font-size: .8rem; }
+
+@media (max-width: 899px) {
+  .skill-keyboard { width: min(560px, calc(100vw - 2.5rem)); }
+}
+@media (max-width: 759px) {
+  .kb-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kb-grid button { aspect-ratio: 1.15; }
+  .kb-stage { height: auto; min-height: 290px; }
+  .is-3d .kb-stage { height: 290px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-grid button { transition: none; }
+}

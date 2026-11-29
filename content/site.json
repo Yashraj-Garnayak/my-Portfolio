@@ -1,0 +1,123 @@
+{
+  "name": "Yashraj Ayaskanta Garnayak",
+  "shortName": "Yashraj Garnayak",
+  "role": "Cloud & DevOps Engineer",
+  "description": "Yashraj Ayaskanta Garnayak, Cloud and DevOps Engineer in Frankfurt am Main.",
+  "email": "yashrajgarnayak.lev@gmail.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yashraj-ayaskanta-garnayak-3162471b1/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Yashraj-Garnayak"
+    },
+    {
+      "label": "Blog",
+      "url": "https://disarj.hashnode.dev"
+    }
+  ],
+  "journey": [
+    {
+      "when": "10/2026 to present",
+      "heading": "M.Sc. High Integrity Systems",
+      "place": "Frankfurt University of Applied Sciences",
+      "text": "My second master’s degree, specialising in reliable systems. Expected to finish at the end of 2028."
+    },
+    {
+      "when": "2024 to 2026",
+      "heading": "Upskilling and preparation for Germany",
+      "place": "AWS training, projects and courses",
+      "text": "AWS training and DevOps projects, plus the courses Generative AI for DevOps and Python for DevOps (TrainWithShubham, 2026)."
+    },
+    {
+      "when": "2022 to 2024",
+      "heading": "First Master's degree",
+      "place": "Lovely Professional University",
+      "text": "As a core team member I coordinated tech fest events for 500+ attendees, organised a HackerRank coding contest with 200+ participants, and was a peer mentor for cloud and AWS fundamentals."
+    },
+    {
+      "when": "2019 to 2022",
+      "heading": "B.Sc. IT (Cloud Technology)",
+      "place": "Centurion University",
+      "text": "My first degree, an IT bachelor with a focus on cloud technology. I finished with a CGPA of 8.71."
+    }
+  ],
+  "about": {
+    "text": "M.Sc. student in High Integrity Systems at Frankfurt University of Applied Sciences, my second master’s degree. Builds cloud and DevOps projects with Terraform, Docker, Kubernetes manifests and Jenkins pipelines, and likes to measure results honestly.",
+    "highlight": "Writes beginner-friendly guides on Hashnode.",
+    "globe": [{ "label": "Frankfurt am Main", "lat": 50.11, "lon": 8.68 }]
+  },
+  "skills": [
+    "AWS",
+    "Amazon EC2",
+    "Amazon VPC",
+    "AWS IAM",
+    "Application Load Balancer",
+    "Amazon EBS",
+    "Azure Database for PostgreSQL (basic)",
+    "Terraform",
+    "Jenkins",
+    "GitHub Actions",
+    "Docker",
+    "Docker Compose",
+    "Kubernetes manifests",
+    "MFA",
+    "Security groups",
+    "Trivy",
+    "OWASP Dependency-Check",
+    "SonarQube",
+    "Python",
+    "FastAPI",
+    "pytest",
+    "Bash",
+    "Linux",
+    "Git",
+    "GitLab",
+    "Claude",
+    "MCP",
+    "Blender",
+    "English (fluent)",
+    "German (A1, learning, target B1 by end of 2027)"
+  ],
+  "posts": [
+    {
+      "url": "https://disarj.hashnode.dev/how-to-install-jenkins-on-aws-ec2-a-step-by-step-guide-for-beginners",
+      "title": "How to Install Jenkins on AWS EC2",
+      "date": "2025-04-28",
+      "label": "28 Apr 2025"
+    },
+    {
+      "url": "https://disarj.hashnode.dev/mastering-docker-what-is-docker-and-its-working",
+      "title": "Mastering Docker: what is Docker and how it works",
+      "date": "2025-03-12",
+      "label": "12 Mar 2025"
+    },
+    {
+      "url": "https://disarj.hashnode.dev/how-to-create-path-based-redirects-for-aws-application-load-balancer",
+      "title": "Path-based redirects for AWS Application Load Balancer",
+      "date": "2024-12-17",
+      "label": "17 Dec 2024"
+    },
+    {
+      "url": "https://disarj.hashnode.dev/amazon-elastic-load-balancer-a-step-by-step-guide",
+      "title": "Amazon Elastic Load Balancer, step by step",
+      "date": "2024-12-14",
+      "label": "14 Dec 2024"
+    },
+    {
+      "url": "https://disarj.hashnode.dev/all-about-elastic-block-store-ebs",
+      "title": "All about Elastic Block Store (EBS)",
+      "date": "2024-12-13",
+      "label": "13 Dec 2024"
+    },
+    {
+      "url": "https://disarj.hashnode.dev/how-to-launch-an-ec2-instance-in-the-new-aws-console",
+      "title": "Launch an EC2 instance in the new AWS console",
+      "date": "2024-12-11",
+      "label": "11 Dec 2024"
+    }
+  ],
+  "earlier": "Earlier learning repos: algo-visualisation-website, Sorting-Algorithms-using-c-plus-plus, First-webpage."
+}

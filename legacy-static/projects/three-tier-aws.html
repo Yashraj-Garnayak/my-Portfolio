@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>Three-Tier App on AWS with Terraform and Kubernetes · Yashraj Garnayak</title>
+  <meta name="description" content="Based on a course project: a three-tier app on AWS with Terraform, Kubernetes manifests and Jenkins pipelines.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Course project · 04/2026</p>
+      <h1 id="title">Three-Tier App on AWS with Terraform and Kubernetes</h1>
+      <p class="tagline">Based on a course project: a three-tier app on AWS with Terraform, Kubernetes manifests and Jenkins pipelines.</p>
+      <h2 class="sr">Skills used</h2>
+      <ul class="badges"><li><span class="medal" aria-hidden="true"><b>TF</b></span><span>Terraform</span></li><li><span class="medal" aria-hidden="true"><b>AWS</b></span><span>AWS</span></li><li><span class="medal" aria-hidden="true"><b>K8</b></span><span>Kubernetes</span></li><li><span class="medal" aria-hidden="true"><b>JK</b></span><span>Jenkins</span></li><li><span class="medal" aria-hidden="true"><b>DK</b></span><span>Docker</span></li><li><span class="medal" aria-hidden="true"><b>ECR</b></span><span>Amazon ECR</span></li><li><span class="medal" aria-hidden="true"><b>SQ</b></span><span>SonarQube</span></li><li><span class="medal" aria-hidden="true"><b>OW</b></span><span>OWASP Dependency-Check</span></li><li><span class="medal" aria-hidden="true"><b>TR</b></span><span>Trivy</span></li></ul>
+      <p class="actions"><a class="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a><a class="pill ghost" href="https://github.com/Yashraj-Garnayak/three-tier-project">View on GitHub <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="visual" aria-labelledby="visual-h">
+      <p class="eyebrow">Video walkthrough</p>
+      <h2 id="visual-h">From Terraform to the cluster.</h2>
+      <p class="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
+      <div class="player glass" data-seconds="4">
+        <div class="screen"><ol class="flow"><li><span class="orb" aria-hidden="true">1</span><b>Terraform builds</b><span class="say">Terraform creates the VPC, network rules and a Jenkins EC2 server.</span></li><li><span class="orb" aria-hidden="true">2</span><b>Code checks</b><span class="say">The Jenkins pipeline runs SonarQube and the OWASP Dependency-Check scan.</span></li><li><span class="orb" aria-hidden="true">3</span><b>Trivy scan</b><span class="say">Trivy scans the files, then the image after it is built.</span></li><li><span class="orb" aria-hidden="true">4</span><b>Image pushed</b><span class="say">The Docker image is pushed to Amazon ECR under the build number.</span></li><li><span class="orb" aria-hidden="true">5</span><b>Kubernetes</b><span class="say">Manifests describe how the frontend, backend, database and ingress run.</span></li></ol><p class="caption" aria-live="polite"></p></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="play" aria-label="Play">▶</button>
+          <button type="button" class="next" aria-label="Next step">›</button>
+          <div class="segments"><button type="button" class="seg" aria-label="Step 1: Terraform builds"><i></i></button><button type="button" class="seg" aria-label="Step 2: Code checks"><i></i></button><button type="button" class="seg" aria-label="Step 3: Trivy scan"><i></i></button><button type="button" class="seg" aria-label="Step 4: Image pushed"><i></i></button><button type="button" class="seg" aria-label="Step 5: Kubernetes"><i></i></button></div>
+          <span class="count" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="eyebrow">Overview</p>
+      <h2 id="about-h">What it <em>is.</em></h2>
+      <div class="prose"><p>This project is based on a course project. It is a three-tier app, with a frontend, a backend and a database, set up to run on AWS. I used Terraform, adapting the course files, to create a Jenkins server on AWS. I also created 3 IAM users with AWS managed policies, set a 30-day password rotation policy and turned on MFA for the root account.</p><p>The repository also has Kubernetes manifests for the frontend, the backend, the database and an ingress. It has Jenkins pipeline files for the backend and the frontend.</p><p>I worked with the Jenkins pipelines, whose files come from the course repository. They run SonarQube analysis, OWASP Dependency-Check and Trivy scans, then build a Docker image and push it to Amazon ECR.</p></div>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <p class="eyebrow">Inside</p>
+      <h2 id="how-h">How it <em>works.</em></h2>
+      <ol class="how"><li class="glass"><h3>Terraform for Jenkins</h3><p>The Jenkins-Server-TF folder defines a VPC, a subnet, an internet gateway, a route table, a security group, an EC2 instance and an IAM role.</p></li><li class="glass"><h3>Kubernetes manifests</h3><p>The Kubernetes folder has deployment and service files for the frontend, the backend and the database, a volume claim for the database, and an ingress file. The backend image is pulled from Amazon ECR.</p></li><li class="glass"><h3>Backend pipeline</h3><p>The backend Jenkinsfile runs a SonarQube analysis, an OWASP Dependency-Check scan and a Trivy file scan. Then it builds the Docker image.</p></li><li class="glass"><h3>Image push and update</h3><p>The pipeline pushes the image to Amazon ECR and scans the image with Trivy. It then writes the new image tag into the backend deployment file in Git.</p></li><li class="glass"><h3>Accounts and access</h3><p>I created 3 IAM users with AWS managed policies. I also set a 30-day password rotation policy and turned on MFA for the root account.</p></li></ol>
+    </section>
+
+    <section aria-labelledby="files-h">
+      <p class="eyebrow">Files</p>
+      <h2 id="files-h">File <em>hierarchy.</em></h2>
+      <p class="lead">Shortened: the frontend public and src folders are collapsed, and lock files are left out.</p>
+      <div class="explorer glass">
+        <p class="bar"><i></i><i></i><i></i>three-tier-aws/</p>
+        <div class="tree" tabindex="0" role="group" aria-label="File list"><ul><li><details open><summary><span class="dir">Application-Code/</span></summary><ul><li><details><summary><span class="dir">backend/</span></summary><ul><li><span class="file">.dockerignore</span></li><li><span class="file">Dockerfile</span> <span class="note">Builds the backend image</span></li><li><span class="file">db.js</span></li><li><span class="file">index.js</span></li><li><details><summary><span class="dir">models/</span></summary><ul><li><span class="file">task.js</span></li></ul></details></li><li><span class="file">package.json</span></li><li><details><summary><span class="dir">routes/</span></summary><ul><li><span class="file">tasks.js</span></li></ul></details></li></ul></details></li><li><details><summary><span class="dir">frontend/</span></summary><ul><li><span class="file">.dockerignore</span></li><li><span class="file">Dockerfile</span> <span class="note">Builds the frontend image</span></li><li><span class="file">package.json</span></li><li><span class="dir">public/</span> <span class="note">Static files: 6 files</span></li><li><span class="dir">src/</span> <span class="note">App code: 5 files and a services folder</span></li></ul></details></li></ul></details></li><li><details open><summary><span class="dir">Jenkins-Pipeline-Code/</span></summary><ul><li><span class="file">Jenkinsfile-Backend</span> <span class="note">Backend pipeline: scans, build, push</span></li><li><span class="file">Jenkinsfile-Frontend</span> <span class="note">Frontend pipeline file</span></li></ul></details></li><li><details open><summary><span class="dir">Jenkins-Server-TF/</span></summary><ul><li><span class="file">backend.tf</span></li><li><span class="file">ec2.tf</span> <span class="note">EC2 instance for the Jenkins server</span></li><li><span class="file">gather.tf</span></li><li><span class="file">iam-instance-profile.tf</span></li><li><span class="file">iam-policy.tf</span> <span class="note">Attaches a managed policy to the role</span></li><li><span class="file">iam-role.tf</span> <span class="note">IAM role for the server</span></li><li><span class="file">provider.tf</span> <span class="note">AWS provider</span></li><li><span class="file">tools-install.sh</span></li><li><span class="file">variables.tf</span></li><li><span class="file">variables.tfvars</span></li><li><span class="file">vpc.tf</span> <span class="note">VPC and network resources</span></li></ul></details></li><li><details open><summary><span class="dir">Kubernetes-Manifests-file/</span></summary><ul><li><details><summary><span class="dir">Backend/</span></summary><ul><li><span class="file">deployment.yaml</span> <span class="note">Backend deployment</span></li><li><span class="file">service.yaml</span></li></ul></details></li><li><details><summary><span class="dir">Database/</span></summary><ul><li><span class="file">deployment.yaml</span> <span class="note">Database deployment</span></li><li><span class="file">pv.yaml</span> <span class="note">Persistent volume</span></li><li><span class="file">pvc.yaml</span> <span class="note">Persistent volume claim</span></li><li><span class="file">secrets.yaml</span> <span class="note">Name only; contents not shown</span></li><li><span class="file">service.yaml</span></li></ul></details></li><li><details><summary><span class="dir">Frontend/</span></summary><ul><li><span class="file">deployment.yaml</span> <span class="note">Frontend deployment</span></li><li><span class="file">service.yaml</span></li></ul></details></li><li><span class="file">ingress.yaml</span> <span class="note">Ingress for the app</span></li></ul></details></li></ul></div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="glass" href="brain1-hackathon.html"><small>Previous project</small>Brain1 App Hackathon</a>
+      <a class="glass" href="two-tier-flask.html"><small>Next project</small>Two-Tier Flask App with Docker and Jenkins CI/CD</a>
+    </nav>
+  </main>
+</body>
+</html>

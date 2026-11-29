@@ -1,0 +1,40 @@
+/* Contact and its form. The pill and links styles are in globals.css. */
+#contact { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-h) + 1.5rem) 6vw 2rem; text-align: center; scroll-margin-top: 0; }
+#contact h2 { max-width: 16ch; margin: .6rem auto min(2.5rem, 3.5vh); font-size: clamp(2.25rem, min(5vw, 8vh), 4.5rem); }
+.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(36rem, 100%); margin: min(3rem, 4vh) auto 0; text-align: left; }
+.contact-form .field { display: grid; align-content: start; gap: .35rem; }
+/* nth-of-type: React puts hidden inputs before the fields */
+.contact-form .field:nth-of-type(3), .contact-form .send, .contact-form .form-status { grid-column: 1 / -1; }
+.contact-form label { color: var(--silver); font-size: .875rem; font-weight: 500; }
+.contact-form input, .contact-form textarea { width: 100%; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); color: var(--silver); font: inherit; }
+.contact-form textarea { resize: vertical; min-height: 8rem; }
+.contact-form [aria-invalid="true"] { border-color: var(--gold); }
+.contact-form .field-error { color: var(--gold); font-size: .85rem; }
+.contact-form .send { justify-self: center; min-height: 2.75rem; padding: .6rem 1.6rem; border: 0; border-radius: 99px; background: var(--gold); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+.contact-form .send:disabled { opacity: .6; cursor: wait; }
+.contact-form .form-status { min-height: 1.6em; text-align: center; color: var(--silver); }
+.contact-form .form-status.failed { color: var(--gold); }
+.contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#contact .reveal { width: 100%; }
+
+/* wide screens: text on the left, form on the right, all on one screen */
+@media (min-width: 1000px) {
+  #contact .reveal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4vw; }
+  .contact-text { text-align: left; }
+  #contact h2 { margin-inline: 0; }
+  #contact .links { justify-content: flex-start; }
+  .contact-form { margin-top: 0; }
+  .contact-form textarea { min-height: 7rem; height: 7rem; }
+}
+@media (max-width: 760px) {
+  #contact { padding: calc(var(--header-h) + .5rem) 1.25rem 1.5rem; }
+  .contact-form { gap: .6rem; }
+  .contact-form textarea { min-height: 5.5rem; height: 5.5rem; }
+  .contact-form input, .contact-form textarea { padding-block: .45rem; }
+}
+
+@media (max-width: 520px) {
+  /* the address stays on one line, so the section fits one phone screen */
+  #contact .pill.big { max-width: 100%; font-size: clamp(.75rem, 3.8vw, 1rem); }
+  .contact-form { grid-template-columns: minmax(0, 1fr); }
+}

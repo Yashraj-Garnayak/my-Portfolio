@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>Two-Tier Flask App with Docker and Jenkins CI/CD · Yashraj Garnayak</title>
+  <meta name="description" content="Based on a course project: a Flask and MySQL app packaged with Docker, Docker Compose and a Jenkins pipeline.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Course project · 04/2025</p>
+      <h1 id="title">Two-Tier Flask App with Docker and Jenkins CI/CD</h1>
+      <p class="tagline">Based on a course project: a Flask and MySQL app packaged with Docker, Docker Compose and a Jenkins pipeline.</p>
+      <h2 class="sr">Skills used</h2>
+      <ul class="badges"><li><span class="medal" aria-hidden="true"><b>Py</b></span><span>Python</span></li><li><span class="medal" aria-hidden="true"><b>FL</b></span><span>Flask</span></li><li><span class="medal" aria-hidden="true"><b>MY</b></span><span>MySQL</span></li><li><span class="medal" aria-hidden="true"><b>DK</b></span><span>Docker</span></li><li><span class="medal" aria-hidden="true"><b>DC</b></span><span>Docker Compose</span></li><li><span class="medal" aria-hidden="true"><b>JK</b></span><span>Jenkins</span></li><li><span class="medal" aria-hidden="true"><b>TR</b></span><span>Trivy</span></li><li><span class="medal" aria-hidden="true"><b>DH</b></span><span>Docker Hub</span></li></ul>
+      <p class="actions"><a class="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a><a class="pill ghost" href="https://github.com/Yashraj-Garnayak/two-tier-flask-app">View on GitHub <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="visual" aria-labelledby="visual-h">
+      <p class="eyebrow">Video walkthrough</p>
+      <h2 id="visual-h">From code to deploy.</h2>
+      <p class="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
+      <div class="player glass" data-seconds="4">
+        <div class="screen"><ol class="flow"><li><span class="orb" aria-hidden="true">1</span><b>Clone code</b><span class="say">The pipeline clones the app repository from Git.</span></li><li><span class="orb" aria-hidden="true">2</span><b>Scan files</b><span class="say">Trivy scans the file system for problems.</span></li><li><span class="orb" aria-hidden="true">3</span><b>Build image</b><span class="say">Docker builds the Flask app image.</span></li><li><span class="orb" aria-hidden="true">4</span><b>Push to Docker Hub</b><span class="say">The image is pushed to Docker Hub.</span></li><li><span class="orb" aria-hidden="true">5</span><b>Deploy</b><span class="say">Docker Compose starts the Flask service with MySQL.</span></li></ol><p class="caption" aria-live="polite"></p></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="play" aria-label="Play">▶</button>
+          <button type="button" class="next" aria-label="Next step">›</button>
+          <div class="segments"><button type="button" class="seg" aria-label="Step 1: Clone code"><i></i></button><button type="button" class="seg" aria-label="Step 2: Scan files"><i></i></button><button type="button" class="seg" aria-label="Step 3: Build image"><i></i></button><button type="button" class="seg" aria-label="Step 4: Push to Docker Hub"><i></i></button><button type="button" class="seg" aria-label="Step 5: Deploy"><i></i></button></div>
+          <span class="count" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="eyebrow">Overview</p>
+      <h2 id="about-h">What it <em>is.</em></h2>
+      <div class="prose"><p>This project is based on a course project. It is a small Flask web app that saves messages to a MySQL database and shows them on a page.</p><p>I containerised the app with a multi-stage Dockerfile. Docker Compose runs the Flask app and MySQL together on one network. The Compose file starts MySQL 5.7 and the Flask app on port 5000.</p><p>I followed a course Jenkins pipeline. It runs a Trivy scan, builds the image, pushes it to Docker Hub and deploys with Docker Compose.</p></div>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <p class="eyebrow">Inside</p>
+      <h2 id="how-h">How it <em>works.</em></h2>
+      <ol class="how"><li class="glass"><h3>Flask app</h3><p>app.py reads the MySQL settings from environment variables. It creates a messages table if the table does not exist yet.</p></li><li class="glass"><h3>Multi-stage Dockerfile</h3><p>Dockerfile-multistage has a build stage that installs the Python requirements. A slim Python stage then copies the installed packages and the app.</p></li><li class="glass"><h3>Docker Compose</h3><p>docker-compose.yml starts a MySQL 5.7 container, which loads message.sql when it first starts. The Flask container waits for MySQL and serves port 5000.</p></li><li class="glass"><h3>Jenkins pipeline</h3><p>The Jenkinsfile clones the repository, runs a Trivy file system scan, builds the image and pushes it to Docker Hub. It then runs docker compose up for the Flask service.</p></li></ol>
+    </section>
+
+    <section aria-labelledby="files-h">
+      <p class="eyebrow">Files</p>
+      <h2 id="files-h">File <em>hierarchy.</em></h2>
+      <p class="lead">The full list of repository files, with no files left out.</p>
+      <div class="explorer glass">
+        <p class="bar"><i></i><i></i><i></i>two-tier-flask/</p>
+        <div class="tree" tabindex="0" role="group" aria-label="File list"><ul><li><span class="file">Dockerfile</span> <span class="note">Single-stage Dockerfile</span></li><li><span class="file">Dockerfile-multistage</span> <span class="note">Two-stage build: dependencies, then a slim image</span></li><li><span class="file">Jenkinsfile</span> <span class="note">Course pipeline: scan, build, push, deploy</span></li><li><span class="file">Makefile</span></li><li><span class="file">README.md</span></li><li><span class="file">app.py</span> <span class="note">Flask app; reads MySQL settings from environment</span></li><li><span class="file">docker-compose.yml</span> <span class="note">MySQL and Flask services</span></li><li><span class="file">message.sql</span> <span class="note">SQL file loaded by the MySQL container</span></li><li><span class="file">requirements.txt</span> <span class="note">Python packages</span></li><li><details open><summary><span class="dir">templates/</span></summary><ul><li><span class="file">index.html</span></li></ul></details></li></ul></div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="glass" href="three-tier-aws.html"><small>Previous project</small>Three-Tier App on AWS with Terraform and Kubernetes</a>
+      <a class="glass" href="unity-car-game.html"><small>Next project</small>3D Car Game in Unity</a>
+    </nav>
+  </main>
+</body>
+</html>

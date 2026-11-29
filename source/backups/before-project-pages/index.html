@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>Yashraj Garnayak · Cloud &amp; DevOps</title>
+  <meta name="description" content="Yashraj Garnayak: M.Sc. student in High Integrity Systems at Frankfurt UAS. Cloud and DevOps projects with Terraform, Docker, Kubernetes manifests and Jenkins pipelines.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip the intro</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="#hero"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <a href="#topics">Topics</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill touch" href="#contact">Get in touch <span class="arrow" aria-hidden="true">›</span></a>
+  </header>
+
+  <main>
+    <section id="hero" aria-label="Introduction">
+      <div class="stage">
+        <canvas id="c" aria-hidden="true"></canvas>
+
+        <article class="block" id="s1">
+          <div class="still" aria-hidden="true"></div>
+          <div class="copy">
+            <p class="chip">Yashraj Garnayak · Cloud &amp; DevOps</p>
+            <h1>Cloud &amp; DevOps projects, <em>measured honestly.</em></h1>
+            <p>M.Sc. student in High Integrity Systems at Frankfurt UAS. Terraform, Docker, Kubernetes manifests, Jenkins.</p>
+          </div>
+        </article>
+
+        <article class="block" id="s2">
+          <div class="still" aria-hidden="true"></div>
+          <div class="copy">
+            <p class="chip">Latest project</p>
+            <h2>About 57 million CDN requests, <em>replayed.</em></h2>
+            <p>LRU, LFU, Predictive and Hybrid cache policies on real Meta CDN traces. The hybrid ML policy raised hit rate by 0.2 to 0.4 points.</p>
+          </div>
+        </article>
+
+        <article class="block" id="s3">
+          <div class="still" aria-hidden="true"></div>
+          <div class="copy">
+            <p class="chip">Right now</p>
+            <h2>Open to Werkstudent roles in <em>Cloud &amp; DevOps.</em></h2>
+            <p>Based in Frankfurt am Main. Writing beginner-friendly DevOps guides on Hashnode.</p>
+            <a class="pill cta" href="#contact">Get in touch <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <aside class="index" aria-hidden="true">
+          <p>Based in<b>Frankfurt am Main</b></p>
+          <p>Focus<b>Cloud &amp; DevOps</b></p>
+          <p>Status<b>Open to Werkstudent roles</b></p>
+        </aside>
+        <p class="cue" aria-hidden="true">Scroll<span></span></p>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="pin">
+        <div class="glass" aria-hidden="true"></div>
+        <div class="head reveal">
+          <p class="eyebrow">Work</p>
+          <h2 id="work-h">Selected <em>work.</em></h2>
+        </div>
+        <div class="rail">
+        <ul class="cards">
+          <li tabindex="0">
+            <div class="thumb"></div><h3>Predictive CDN Cache Simulator</h3>
+            <p class="meta"><time datetime="2026-11">11/2026</time> to present</p>
+            <p>Solo project: replayed real Meta CDN traces through LRU, LFU, Predictive and Hybrid cache policies.</p>
+            <a href="https://github.com/Yashraj-Garnayak/predictive-cdn-cache">Predictive CDN Cache Simulator on GitHub</a>
+            <div class="code"><p class="file"><i></i><i></i><i></i>cache_policies.py</p><pre><code><span class="tk-c"># Solo project, 11/2026 to present</span>
+project = {
+    <span class="tk-s">"traces"</span>:   <span class="tk-s">"real Meta CDN, 3 edge clusters"</span>,
+    <span class="tk-s">"requests"</span>: <span class="tk-s">"about 57M (2.9M hourly rows)"</span>,
+    <span class="tk-s">"policies"</span>: [<span class="tk-s">"LRU"</span>, <span class="tk-s">"LFU"</span>, <span class="tk-s">"Predictive"</span>, <span class="tk-s">"Hybrid"</span>],
+    <span class="tk-s">"finding"</span>:  <span class="tk-s">"LRU is a strong baseline"</span>,
+    <span class="tk-s">"hybrid"</span>:   <span class="tk-s">"+0.2 to 0.4 hit-rate points"</span>,
+    <span class="tk-s">"model"</span>:    <span class="tk-s">"scikit-learn, leakage tests"</span>,
+    <span class="tk-s">"live"</span>:     [<span class="tk-s">"FastAPI"</span>, <span class="tk-s">"WebSocket"</span>, <span class="tk-s">"D3"</span>],
+    <span class="tk-s">"tests"</span>:    <span class="tk-n">85</span>,  <span class="tk-c"># pytest</span>
+    <span class="tk-s">"ships_as"</span>: <span class="tk-s">"multi-stage Docker, non-root"</span>,
+}</code></pre></div>
+          </li>
+          <li tabindex="0">
+            <div class="thumb"></div><h3>Brain1 App Hackathon</h3>
+            <p class="meta">48 hours, <time datetime="2026">2026</time></p>
+            <p>Grand prize with a team of four.</p>
+            <div class="code"><p class="file"><i></i><i></i><i></i>hackathon.py</p><pre><code><span class="tk-c"># Brain1 App hackathon, 2026</span>
+event = {
+    <span class="tk-s">"length"</span>: <span class="tk-s">"48 hours"</span>,
+    <span class="tk-s">"team"</span>:   <span class="tk-n">4</span>,
+    <span class="tk-s">"result"</span>: <span class="tk-s">"grand prize"</span>,
+    <span class="tk-s">"prize"</span>:  <span class="tk-s">"EUR 1,250"</span>,
+}</code></pre></div>
+          </li>
+          <li tabindex="0">
+            <div class="thumb"></div><h3>Three-Tier App on AWS with Terraform and Kubernetes</h3>
+            <p class="meta"><time datetime="2026-04">04/2026</time> <span class="chip">Course project</span></p>
+            <p>Adapted course Terraform files to provision a Jenkins server on AWS; Kubernetes manifests for frontend, backend, database and ingress.</p>
+            <a href="https://github.com/Yashraj-Garnayak/three-tier-project">Three-Tier App on GitHub</a>
+            <div class="code"><p class="file"><i></i><i></i><i></i>main.tf</p><pre><code><span class="tk-c"># Course project (adapted course files)</span>
+module <span class="tk-s">"jenkins_server"</span> {
+  creates = [<span class="tk-s">"VPC"</span>, <span class="tk-s">"subnet"</span>, <span class="tk-s">"internet gateway"</span>,
+             <span class="tk-s">"route table"</span>, <span class="tk-s">"security group"</span>,
+             <span class="tk-s">"EC2"</span>, <span class="tk-s">"IAM role"</span>]
+}
+<span class="tk-c"># Kubernetes manifests</span>
+apps  = [<span class="tk-s">"frontend"</span>, <span class="tk-s">"backend"</span>, <span class="tk-s">"database"</span>, <span class="tk-s">"ingress"</span>]
+<span class="tk-c"># IAM: 3 users with AWS managed policies,</span>
+<span class="tk-c"># 30-day password rotation, MFA on root</span>
+<span class="tk-c"># Worked with Jenkins pipelines</span>
+scans = [<span class="tk-s">"SonarQube"</span>, <span class="tk-s">"Dependency-Check"</span>, <span class="tk-s">"Trivy"</span>]
+push  = <span class="tk-s">"Amazon ECR"</span></code></pre></div>
+          </li>
+          <li tabindex="0">
+            <div class="thumb"></div><h3>Two-Tier Flask App with Docker and Jenkins CI/CD</h3>
+            <p class="meta"><time datetime="2025-04">04/2025</time> <span class="chip">Course project</span></p>
+            <p>Containerised a Flask and MySQL app with a multi-stage Dockerfile and Docker Compose; followed a course Jenkins pipeline.</p>
+            <a href="https://github.com/Yashraj-Garnayak/two-tier-flask-app">Two-Tier Flask App on GitHub</a>
+            <div class="code"><p class="file"><i></i><i></i><i></i>docker-compose.yml</p><pre><code><span class="tk-c"># Course project, 04/2025</span>
+services:
+  web: Flask app      <span class="tk-c"># multi-stage Dockerfile</span>
+  db:  MySQL
+
+<span class="tk-c"># followed a course Jenkins pipeline</span>
+pipeline:
+  - Trivy scan
+  - build image
+  - push to Docker Hub
+  - deploy with Docker Compose</code></pre></div>
+          </li>
+          <li tabindex="0">
+            <div class="thumb"></div><h3>3D Car Game in Unity</h3>
+            <p class="meta"><time datetime="2026">2026</time></p>
+            <p>A driving game built by driving Unity through Claude and the Model Context Protocol, while learning Unity.</p>
+            <a href="https://github.com/Yashraj-Garnayak/Car_game_unity_project">3D Car Game on GitHub</a>
+            <div class="code"><p class="file"><i></i><i></i><i></i>CarGame.cs</p><pre><code><span class="tk-c">// 3D driving game in Unity, 2026</span>
+var project = new {
+    BuiltWith = <span class="tk-s">"Claude"</span>,
+    Through   = <span class="tk-s">"Model Context Protocol"</span>,
+    Goal      = <span class="tk-s">"learning Unity step by step"</span>,
+    BuildsOn  = <span class="tk-s">"Blender modelling (Bachelor's)"</span>
+};</code></pre></div>
+          </li>
+          <li tabindex="0">
+            <div class="thumb"></div><h3>Cryptography with matrices</h3>
+            <p class="meta"><time datetime="2024-05">05/2024</time></p>
+            <p>A matrix-based encoder and decoder in Python.</p>
+            <a href="https://github.com/Yashraj-Garnayak/Small-project-on-Cryptography">Cryptography with matrices on GitHub</a>
+            <div class="code"><p class="file"><i></i><i></i><i></i>matrix_cipher.py</p><pre><code><span class="tk-c"># 05/2024</span>
+language = <span class="tk-s">"Python"</span>
+idea     = <span class="tk-s">"matrix-based cryptography"</span>
+
+parts = [
+    <span class="tk-s">"encoder"</span>,
+    <span class="tk-s">"decoder"</span>,
+]</code></pre></div>
+          </li>
+          <li tabindex="0">
+            <div class="thumb"></div><h3>This portfolio’s hero animation</h3>
+            <p class="meta"><time datetime="2026">2026</time></p>
+            <p>A bust made from my own pictures, animated in Blender and scrubbed by scroll in plain HTML, CSS and JavaScript. Built with Claude.</p>
+            <div class="code"><p class="file"><i></i><i></i><i></i>hero.js</p><pre><code><span class="tk-c">// This page, 2026. Built with Claude.</span>
+const hero = {
+  bust:     <span class="tk-s">"from my own pictures (Meshy)"</span>,
+  fitted:   <span class="tk-s">"in Blender"</span>,
+  animated: <span class="tk-s">"scripted in Blender"</span>,
+  played:   <span class="tk-s">"picture sequence, scrubbed by scroll"</span>,
+  page:     [<span class="tk-s">"HTML"</span>, <span class="tk-s">"CSS"</span>, <span class="tk-s">"JavaScript"</span>],
+};</code></pre></div>
+          </li>
+        </ul>
+        </div>
+        <p class="earlier">Earlier learning repos: algo-visualisation-website, Sorting-Algorithms-using-c-plus-plus, First-webpage. <a href="https://github.com/Yashraj-Garnayak">See my GitHub profile</a></p>
+      </div>
+    </section>
+
+    <section id="journey" class="panel" aria-labelledby="journey-h">
+      <div class="head reveal">
+        <p class="eyebrow">Journey</p>
+        <h2 id="journey-h">How I <em>got here.</em></h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal"><p class="when"><time datetime="2019">2019</time> to <time datetime="2022">2022</time></p><p>B.Sc. IT (Cloud Technology), Centurion University, CGPA 8.71.</p></li>
+        <li class="reveal"><p class="when"><time datetime="2020">2020</time></p><p>First web page on GitHub.</p></li>
+        <li class="reveal"><p class="when"><time datetime="2021">2021</time></p><p>AWS Certified Cloud Practitioner: earned 2021, expired 2024.</p></li>
+        <li class="reveal"><p class="when"><time datetime="2022">2022</time> to <time datetime="2024">2024</time></p><p>Master of Computer Applications, Lovely Professional University. Core team member coordinating tech fest events for 500+ attendees; organised a HackerRank coding contest with 200+ participants; peer mentor for cloud and AWS fundamentals.</p></li>
+        <li class="reveal"><p class="when"><time datetime="2024">2024</time> to <time datetime="2026">2026</time></p><p>AWS training, DevOps projects and courses (Generative AI for DevOps, Python for DevOps, TrainWithShubham, 2026).</p></li>
+        <li class="reveal"><p class="when"><time datetime="2024-12">12/2024</time></p><p>Started writing DevOps guides on Hashnode.</p></li>
+        <li class="reveal"><p class="when"><time datetime="2025-04">04/2025</time></p><p>Two-Tier Flask App (based on a course project).</p></li>
+        <li class="reveal"><p class="when"><time datetime="2026-04">04/2026</time></p><p>Three-Tier App on AWS (based on a course project).</p></li>
+        <li class="reveal"><p class="when"><time datetime="2026-10">10/2026</time></p><p>Started M.Sc. High Integrity Systems, Frankfurt UAS (expected end 2028).</p></li>
+        <li class="reveal"><p class="when"><time datetime="2026">2026</time></p><p>Grand prize with a team of four at the Brain1 App Hackathon.</p></li>
+        <li class="reveal"><p class="when"><time datetime="2026-11">11/2026</time></p><p>Predictive CDN Cache Simulator.</p></li>
+      </ol>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="statement">
+        <div class="hold">
+          <h2 id="about-h" class="eyebrow">About</h2>
+          <p class="lit">M.Sc. student in High Integrity Systems at Frankfurt University of Applied Sciences, a second Master’s after an MCA. Builds cloud and DevOps projects with Terraform, Docker, Kubernetes manifests and Jenkins pipelines, and likes to measure results honestly. <em>Writes beginner-friendly guides on Hashnode.</em></p>
+        </div>
+      </div>
+
+      <div id="topics" class="panel">
+        <div class="head reveal">
+          <p class="eyebrow">Topics</p>
+          <h2>Skills I <em>bring.</em></h2>
+        </div>
+        <ul class="bento">
+          <li class="reveal big"><h3>Cloud</h3><p>AWS (EC2, VPC, IAM, ALB, EBS). Azure Database for PostgreSQL Flexible Server (basic).</p></li>
+          <li class="reveal"><h3>CI/CD and IaC</h3><p>Terraform, Jenkins, GitHub Actions.</p></li>
+          <li class="reveal"><h3>Containers</h3><p>Docker, Docker Compose, Kubernetes manifests.</p></li>
+          <li class="reveal"><h3>Security</h3><p>AWS IAM, MFA, security groups, Trivy, OWASP Dependency-Check, SonarQube.</p></li>
+          <li class="reveal"><h3>Languages and OS</h3><p>Python (FastAPI, pytest), Bash, Linux.</p></li>
+          <li class="reveal wide"><h3>Tools and spoken languages</h3><p>Git, GitLab, Claude and MCP, Blender. English (fluent), German (A1, learning, target B1 by end of 2027).</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="writing" class="panel" aria-labelledby="writing-h">
+      <div class="head reveal">
+        <p class="eyebrow">Writing</p>
+        <h2 id="writing-h">Guides I <em>wrote.</em></h2>
+      </div>
+      <ul class="posts">
+        <li class="reveal"><h3><a href="https://disarj.hashnode.dev/how-to-install-jenkins-on-aws-ec2-a-step-by-step-guide-for-beginners">How to Install Jenkins on AWS EC2</a></h3><time datetime="2025-04-28">28 Apr 2025</time></li>
+        <li class="reveal"><h3><a href="https://disarj.hashnode.dev/mastering-docker-what-is-docker-and-its-working">Mastering Docker: what is Docker and how it works</a></h3><time datetime="2025-03-12">12 Mar 2025</time></li>
+        <li class="reveal"><h3><a href="https://disarj.hashnode.dev/how-to-create-path-based-redirects-for-aws-application-load-balancer">Path-based redirects for AWS Application Load Balancer</a></h3><time datetime="2024-12-17">17 Dec 2024</time></li>
+        <li class="reveal"><h3><a href="https://disarj.hashnode.dev/amazon-elastic-load-balancer-a-step-by-step-guide">Amazon Elastic Load Balancer, step by step</a></h3><time datetime="2024-12-14">14 Dec 2024</time></li>
+        <li class="reveal"><h3><a href="https://disarj.hashnode.dev/all-about-elastic-block-store-ebs">All about Elastic Block Store (EBS)</a></h3><time datetime="2024-12-13">13 Dec 2024</time></li>
+        <li class="reveal"><h3><a href="https://disarj.hashnode.dev/how-to-launch-an-ec2-instance-in-the-new-aws-console">Launch an EC2 instance in the new AWS console</a></h3><time datetime="2024-12-11">11 Dec 2024</time></li>
+      </ul>
+      <p class="more reveal"><a href="https://disarj.hashnode.dev">All posts on Hashnode</a></p>
+    </section>
+
+    <section id="contact" class="panel" aria-labelledby="contact-h">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-h">Let’s make something <em>worth hearing about.</em></h2>
+        <a class="pill big" href="mailto:yashrajgarnayak.lev@gmail.com">yashrajgarnayak.lev@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/yashraj-ayaskanta-garnayak-3162471b1/">LinkedIn</a></li>
+          <li><a href="https://github.com/Yashraj-Garnayak">GitHub</a></li>
+          <li><a href="https://disarj.hashnode.dev">Blog</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Both must stay direct children of body with no filter or blend mode, or backdrop-filter stops working. */
+.cursor, .cursor-dot { position: fixed; left: 0; top: 0; z-index: 2147483647; box-sizing: border-box; pointer-events: none; visibility: hidden; -webkit-backdrop-filter: invert(1); backdrop-filter: invert(1); }
+.cursor { width: 50px; height: 50px; border: 2px solid #fff; border-radius: 25px; }
+.cursor[data-down] { border-width: 4px; }
+.cursor-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+html.has-cursor, html.has-cursor *, html.has-cursor *::before, html.has-cursor *::after { cursor: none !important; }
+/* fullscreen and modal dialogs paint above any z-index, so give them the system cursor back */
+html.has-cursor :fullscreen, html.has-cursor :fullscreen * { cursor: auto !important; }
+html.has-cursor dialog:modal, html.has-cursor dialog:modal * { cursor: auto !important; }

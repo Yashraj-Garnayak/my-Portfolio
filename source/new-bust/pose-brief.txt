@@ -1,0 +1,5 @@
+Attach two images: (1) your current sculpture picture, for the face. (2) pose-reference.jpg, for the pose only.
+
+Marble bust of the person in the first image: exactly the same face, eyebrows, eyes, nose, lips, beard, moustache and hairstyle. Take only the pose and framing from the second image: head turned three-quarters to the left of the frame, chin level, one bare shoulder and upper arm forward on the left side of the frame, a toga draped from that shoulder across the chest and over the other shoulder. No hand. No laurel wreath or crown: only natural hair. No headphones, no glasses, no pedestal, no stone, no text. Light grey-white marble, soft even light, plain flat background. Whole head and both shoulders inside the frame, flat clean cut at the bottom, at least 2000 pixels tall.
+
+Then ask for: a turnaround of exactly this statue, showing front, left side, back and right side, all the same size, pose unchanged, plain background.

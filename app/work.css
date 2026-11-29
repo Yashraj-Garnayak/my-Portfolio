@@ -1,0 +1,9 @@
+/* The code window ends just above the card's links, at every screen size.
+   #work outranks the .code and .actions rules in globals.css, whatever the load order. */
+#work .cards > li { --pb: 1.4rem; padding-bottom: var(--pb); }
+#work .cards .actions { flex-wrap: nowrap; }
+#work .cards li .actions a { margin: 0; }
+#work .code { bottom: calc(var(--pb) + 2.25rem + .4rem); }
+@media (max-height: 500px) {
+  #work.deck .cards > li { --pb: .6rem; }
+}

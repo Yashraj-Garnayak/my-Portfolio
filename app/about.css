@@ -1,0 +1,34 @@
+/* The About statement (photo, words and globe) and the way it rises over the Journey section. */
+
+/* the one-line setting for where the globe sits across the screen: 72% is behind the words, 28% behind the photo */
+.hold { --globe-x: 72%; }
+
+/* an opaque panel with a lit top edge */
+#about { position: relative; z-index: 1; background: var(--bg); border-radius: 2rem 2rem 0 0; border-top: 1px solid rgb(255 194 26 / .45); box-shadow: 0 -30px 60px #000b; scroll-margin-top: 0; }
+
+.hold { position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 4vw;
+  min-height: 100vh; min-height: 100svh; padding: var(--header-h) 6vw 3rem; }
+.about-photo { position: relative; z-index: 1; justify-self: center; width: min(100%, 62vh, 34rem); width: min(100%, 62svh, 34rem); height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 1.75rem; }
+.about-copy { position: relative; z-index: 1; }
+.lit { max-width: 30ch; margin-top: 1rem; color: var(--silver); font-size: clamp(1.35rem, min(3.1vw, 4.4vh), 3.1rem); font-weight: 500; line-height: 1.18; letter-spacing: -.025em;
+  text-shadow: 0 0 4px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg); }
+.globe { position: absolute; z-index: 0; left: calc(var(--globe-x) - var(--globe-size, 0px) / 2); top: calc(var(--globe-cy, 50%) - var(--globe-size, 0px) / 2); width: var(--globe-size, 0px); height: var(--globe-size, 0px); font-family: inherit; pointer-events: none; }
+
+/* ---------- scroll-driven mode, switched on by lib/hero-engine.js ---------- */
+/* the words light while the panel is pinned */
+html.scrub .statement { height: 170vh; }
+html.scrub .hold { position: sticky; top: 0; }
+/* --rise: 0 with the panel below the screen, 1 when it fills it (components/AboutScene.jsx). The content comes last. */
+html.scrub :is(.about-photo, .about-copy) { opacity: clamp(0, calc((var(--rise, 1) - .65) / .35), 1); }
+/* Journey stays where its end meets the bottom of the screen while About slides over it. The room below the last
+   entry lets the timeline in journey.css finish drawing (it ends 60% down the screen) before the section stops. */
+html.scrub .cover-pair > #journey { position: sticky; top: min(0px, calc(100vh - var(--journey-h, 1000vh))); top: min(0px, calc(100svh - var(--journey-h, 1000vh))); z-index: 0; padding-bottom: 40vh; padding-bottom: 40svh; }
+
+@media (max-width: 760px) {
+  .hold { --globe-x: 50%; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: 1.5rem; padding-inline: 1.25rem; padding-bottom: 1.5rem; }
+  .about-photo { justify-self: center; width: 8rem; border-radius: 50%; }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  .hold { --header-h: 3.75rem; padding-bottom: 1rem; }
+  .lit { font-size: 1.15rem; max-width: 40ch; }
+}

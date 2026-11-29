@@ -1,0 +1,1285 @@
+{
+ "projects": [
+  {
+   "slug": "predictive-cdn-cache",
+   "title": "Predictive CDN Cache Simulator",
+   "date": "11/2026 to present",
+   "kind": "Solo project",
+   "github": "https://github.com/Yashraj-Garnayak/predictive-cdn-cache",
+   "tagline": "A cache simulator that replays real CDN traffic to compare simple cache rules with a machine-learning policy.",
+   "badges": [
+    {
+     "name": "Python",
+     "mark": "Py"
+    },
+    {
+     "name": "scikit-learn",
+     "mark": "sk"
+    },
+    {
+     "name": "FastAPI",
+     "mark": "FA"
+    },
+    {
+     "name": "WebSockets",
+     "mark": "WS"
+    },
+    {
+     "name": "D3",
+     "mark": "D3"
+    },
+    {
+     "name": "pytest",
+     "mark": "PT"
+    },
+    {
+     "name": "Docker",
+     "mark": "DK"
+    },
+    {
+     "name": "Docker Compose",
+     "mark": "DC"
+    },
+    {
+     "name": "PostgreSQL on Azure (basic)",
+     "mark": "PG"
+    }
+   ],
+   "overview": [
+    "A content delivery network (CDN) keeps copies of popular files on servers close to users. Each server has little room, so it must decide what to keep. This project tests those decisions. I built it as a solo project, starting in 11/2026.",
+    "The simulator replays real Meta CDN request traces from three edge clusters, about 57 million requests in total, through four cache policies: LRU, LFU, Predictive and Hybrid. The Predictive and Hybrid policies use a scikit-learn model that guesses which objects will be requested next.",
+    "LRU, which keeps the most recently used items, was a strong baseline. The Hybrid policy, which adds model picks, raised the hit rate by 0.2 to 0.4 points in all three regions. A FastAPI server with WebSockets drives a live dashboard."
+   ],
+   "card_explain": [
+    "A CDN server keeps copies of popular files close to users.",
+    "A hit serves a file from the local copy. A miss fetches it from far away.",
+    "The simulator replays real Meta CDN traffic through four cache rules.",
+    "LRU keeps recently used files. Hybrid adds predictions from a model.",
+    "Result: LRU was hard to beat. Hybrid gained 0.2 to 0.4 hit-rate points.",
+    "Includes a live dashboard, a command-line tool and a Docker image."
+   ],
+   "how": [
+    {
+     "heading": "Replay",
+     "text": "The simulator replays traffic hour by hour through all four policies side by side. Each policy sees the same requests."
+    },
+    {
+     "heading": "Cache rules",
+     "text": "src/pcache/policies.py holds the four rules. LRU drops the least recently used item. LFU drops the item with the fewest requests ever."
+    },
+    {
+     "heading": "Prediction model",
+     "text": "The model is a scikit-learn gradient-boosting regressor. It estimates each object's requests for the next hour from 8 clues, such as requests 1, 2, 3, 6 and 24 hours ago."
+    },
+    {
+     "heading": "Hybrid policy",
+     "text": "Hybrid uses LRU for 90% of the slots. It reserves 10% for the model's top predictions that the LRU part does not already hold."
+    },
+    {
+     "heading": "Fair test",
+     "text": "The first half of the hours trains the model. All hit rates are measured only on the second, held-out half."
+    }
+   ],
+   "visual": {
+    "title": "How one run works.",
+    "steps": [
+     {
+      "label": "Load traffic",
+      "caption": "Hourly request counts are read from PostgreSQL, or from a CSV file when PGHOST is not set."
+     },
+     {
+      "label": "Train model",
+      "caption": "The first half of the hours trains the popularity model."
+     },
+     {
+      "label": "Apply policies",
+      "caption": "LRU, LFU, Predictive and Hybrid each handle the same requests."
+     },
+     {
+      "label": "Count hits",
+      "caption": "A request is a hit if the object is already cached, otherwise it is a miss."
+     },
+     {
+      "label": "Show results",
+      "caption": "The dashboard receives hit rates and predictions over a WebSocket."
+     }
+    ]
+   },
+   "files": {
+    "note": "Shortened: the report folders are collapsed and the test files are counted, not listed. Lock files and .DS_Store are left out.",
+    "tree": [
+     {
+      "name": ".dockerignore"
+     },
+     {
+      "name": ".env.example",
+      "note": "Example settings names only, no values"
+     },
+     {
+      "name": ".gitignore"
+     },
+     {
+      "name": "Dockerfile",
+      "note": "Two-stage build; the app runs as a non-root user"
+     },
+     {
+      "name": "README.md",
+      "note": "Setup, usage and API overview"
+     },
+     {
+      "name": "docker-compose.yml",
+      "note": "Runs the app with a local data folder"
+     },
+     {
+      "name": "pyproject.toml",
+      "note": "Package and dependency list"
+     },
+     {
+      "name": "api",
+      "children": [
+       {
+        "name": "__init__.py"
+       },
+       {
+        "name": "content.py",
+        "note": "Shapes the data the page shows"
+       },
+       {
+        "name": "main.py",
+        "note": "FastAPI server: routes and WebSocket"
+       }
+      ]
+     },
+     {
+      "name": "docs",
+      "children": [
+       {
+        "name": "DASHBOARD_GUIDE.md",
+        "note": "Guide to the dashboard"
+       },
+       {
+        "name": "HOW_IT_WORKS.md",
+        "note": "Plain-language explanation of the project"
+       },
+       {
+        "name": "data-sources.md",
+        "note": "How to add a new data source"
+       }
+      ]
+     },
+     {
+      "name": "reports",
+      "note": "Metrics CSV files and charts from runs (31 files)",
+      "children": []
+     },
+     {
+      "name": "scripts",
+      "children": [
+       {
+        "name": "__init__.py"
+       },
+       {
+        "name": "experiment.py"
+       },
+       {
+        "name": "prepare_cachemon.py",
+        "note": "Prepares the Meta CDN trace files"
+       },
+       {
+        "name": "prepare_wikipedia.py",
+        "note": "Downloads Wikipedia hourly pageviews"
+       }
+      ]
+     },
+     {
+      "name": "src",
+      "children": [
+       {
+        "name": "pcache",
+        "children": [
+         {
+          "name": "__init__.py"
+         },
+         {
+          "name": "cli.py",
+          "note": "The pcache command-line tool"
+         },
+         {
+          "name": "data.py"
+         },
+         {
+          "name": "db.py"
+         },
+         {
+          "name": "features.py",
+          "note": "Inputs for the prediction model"
+         },
+         {
+          "name": "model.py",
+          "note": "Popularity forecaster"
+         },
+         {
+          "name": "policies.py",
+          "note": "Cache policies with one shared interface"
+         },
+         {
+          "name": "prefetch_model.py"
+         },
+         {
+          "name": "report.py"
+         },
+         {
+          "name": "simulator.py"
+         },
+         {
+          "name": "sources.py",
+          "note": "Adapters for data sources"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "tests",
+      "note": "12 test files",
+      "children": []
+     },
+     {
+      "name": "web",
+      "children": [
+       {
+        "name": "index.html",
+        "note": "Live dashboard page"
+       },
+       {
+        "name": "style.css"
+       },
+       {
+        "name": "app.js"
+       },
+       {
+        "name": "bubbles.js",
+        "note": "Draggable trending-video bubbles"
+       },
+       {
+        "name": "how-it-works.html"
+       },
+       {
+        "name": "how-it-works.css"
+       },
+       {
+        "name": "how-it-works.js"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "slug": "brain1-hackathon",
+   "title": "Brain1 App Hackathon",
+   "date": "2026",
+   "kind": "Team of four",
+   "github": null,
+   "tagline": "My team of four won the grand prize, EUR 1,250, at a 48-hour app hackathon in 2026.",
+   "badges": [
+    {
+     "name": "48-hour hackathon",
+     "mark": "48"
+    },
+    {
+     "name": "Team of four",
+     "mark": "4"
+    }
+   ],
+   "overview": [
+    "Brain1 App ran a 48-hour hackathon in 2026. I was a member of a team of four.",
+    "Our team won the grand prize of EUR 1,250."
+   ],
+   "card_explain": [
+    "A hackathon is a short, time-boxed building event.",
+    "The Brain1 App hackathon ran for 48 hours in 2026.",
+    "I was one of a team of four.",
+    "Our team won the grand prize of EUR 1,250."
+   ],
+   "how": [
+    {
+     "heading": "The event",
+     "text": "The Brain1 App hackathon ran for 48 hours in 2026."
+    },
+    {
+     "heading": "The team",
+     "text": "I took part as a member of a team of four."
+    },
+    {
+     "heading": "The result",
+     "text": "Our team won the grand prize of EUR 1,250."
+    }
+   ],
+   "visual": {
+    "title": "Hackathon at a glance.",
+    "steps": [
+     {
+      "label": "Team of four",
+      "caption": "I joined the Brain1 App hackathon as part of a team of four."
+     },
+     {
+      "label": "48 hours",
+      "caption": "The hackathon ran for 48 hours in 2026."
+     },
+     {
+      "label": "Grand prize",
+      "caption": "Our team won the grand prize of EUR 1,250."
+     }
+    ]
+   },
+   "files": null
+  },
+  {
+   "slug": "three-tier-aws",
+   "title": "Three-Tier App on AWS with Terraform and Kubernetes",
+   "date": "04/2026",
+   "kind": "Course project",
+   "github": "https://github.com/Yashraj-Garnayak/three-tier-project",
+   "tagline": "Based on a course project: a three-tier app on AWS with Terraform, Kubernetes manifests and Jenkins pipelines.",
+   "badges": [
+    {
+     "name": "Terraform",
+     "mark": "TF"
+    },
+    {
+     "name": "AWS",
+     "mark": "AWS"
+    },
+    {
+     "name": "Kubernetes",
+     "mark": "K8"
+    },
+    {
+     "name": "Jenkins",
+     "mark": "JK"
+    },
+    {
+     "name": "Docker",
+     "mark": "DK"
+    },
+    {
+     "name": "Amazon ECR",
+     "mark": "ECR"
+    },
+    {
+     "name": "SonarQube",
+     "mark": "SQ"
+    },
+    {
+     "name": "OWASP Dependency-Check",
+     "mark": "OW"
+    },
+    {
+     "name": "Trivy",
+     "mark": "TR"
+    }
+   ],
+   "overview": [
+    "This project is based on a course project. It is a three-tier app, with a frontend, a backend and a database, set up to run on AWS. I used Terraform, adapting the course files, to create a Jenkins server on AWS. I also created 3 IAM users with AWS managed policies, set a 30-day password rotation policy and turned on MFA for the root account.",
+    "The repository also has Kubernetes manifests for the frontend, the backend, the database and an ingress. It has Jenkins pipeline files for the backend and the frontend.",
+    "I worked with the Jenkins pipelines, whose files come from the course repository. They run SonarQube analysis, OWASP Dependency-Check and Trivy scans, then build a Docker image and push it to Amazon ECR."
+   ],
+   "card_explain": [
+    "Based on a course project. The app has three tiers.",
+    "Terraform creates the network and a Jenkins server on AWS.",
+    "Kubernetes manifests describe the frontend, backend, database and ingress.",
+    "Jenkins pipelines scan the code, build an image and push it to ECR.",
+    "I set up 3 IAM users, a 30-day password rotation and MFA on the root account."
+   ],
+   "how": [
+    {
+     "heading": "Terraform for Jenkins",
+     "text": "The Jenkins-Server-TF folder defines a VPC, a subnet, an internet gateway, a route table, a security group, an EC2 instance and an IAM role."
+    },
+    {
+     "heading": "Kubernetes manifests",
+     "text": "The Kubernetes folder has deployment and service files for the frontend, the backend and the database, a volume claim for the database, and an ingress file. The backend image is pulled from Amazon ECR."
+    },
+    {
+     "heading": "Backend pipeline",
+     "text": "The backend Jenkinsfile runs a SonarQube analysis, an OWASP Dependency-Check scan and a Trivy file scan. Then it builds the Docker image."
+    },
+    {
+     "heading": "Image push and update",
+     "text": "The pipeline pushes the image to Amazon ECR and scans the image with Trivy. It then writes the new image tag into the backend deployment file in Git."
+    },
+    {
+     "heading": "Accounts and access",
+     "text": "I created 3 IAM users with AWS managed policies. I also set a 30-day password rotation policy and turned on MFA for the root account."
+    }
+   ],
+   "visual": {
+    "title": "From Terraform to the cluster.",
+    "steps": [
+     {
+      "label": "Terraform builds",
+      "caption": "Terraform creates the VPC, network rules and a Jenkins EC2 server."
+     },
+     {
+      "label": "Code checks",
+      "caption": "The Jenkins pipeline runs SonarQube and the OWASP Dependency-Check scan."
+     },
+     {
+      "label": "Trivy scan",
+      "caption": "Trivy scans the files, then the image after it is built."
+     },
+     {
+      "label": "Image pushed",
+      "caption": "The Docker image is pushed to Amazon ECR under the build number."
+     },
+     {
+      "label": "Kubernetes",
+      "caption": "Manifests describe how the frontend, backend, database and ingress run."
+     }
+    ]
+   },
+   "files": {
+    "note": "Shortened: the frontend public and src folders are collapsed, and lock files are left out.",
+    "tree": [
+     {
+      "name": "Application-Code",
+      "children": [
+       {
+        "name": "backend",
+        "children": [
+         {
+          "name": ".dockerignore"
+         },
+         {
+          "name": "Dockerfile",
+          "note": "Builds the backend image"
+         },
+         {
+          "name": "db.js"
+         },
+         {
+          "name": "index.js"
+         },
+         {
+          "name": "models",
+          "children": [
+           {
+            "name": "task.js"
+           }
+          ]
+         },
+         {
+          "name": "package.json"
+         },
+         {
+          "name": "routes",
+          "children": [
+           {
+            "name": "tasks.js"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "frontend",
+        "children": [
+         {
+          "name": ".dockerignore"
+         },
+         {
+          "name": "Dockerfile",
+          "note": "Builds the frontend image"
+         },
+         {
+          "name": "package.json"
+         },
+         {
+          "name": "public",
+          "note": "Static files: 6 files",
+          "children": []
+         },
+         {
+          "name": "src",
+          "note": "App code: 5 files and a services folder",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Jenkins-Pipeline-Code",
+      "children": [
+       {
+        "name": "Jenkinsfile-Backend",
+        "note": "Backend pipeline: scans, build, push"
+       },
+       {
+        "name": "Jenkinsfile-Frontend",
+        "note": "Frontend pipeline file"
+       }
+      ]
+     },
+     {
+      "name": "Jenkins-Server-TF",
+      "children": [
+       {
+        "name": "backend.tf"
+       },
+       {
+        "name": "ec2.tf",
+        "note": "EC2 instance for the Jenkins server"
+       },
+       {
+        "name": "gather.tf"
+       },
+       {
+        "name": "iam-instance-profile.tf"
+       },
+       {
+        "name": "iam-policy.tf",
+        "note": "Attaches a managed policy to the role"
+       },
+       {
+        "name": "iam-role.tf",
+        "note": "IAM role for the server"
+       },
+       {
+        "name": "provider.tf",
+        "note": "AWS provider"
+       },
+       {
+        "name": "tools-install.sh"
+       },
+       {
+        "name": "variables.tf"
+       },
+       {
+        "name": "variables.tfvars"
+       },
+       {
+        "name": "vpc.tf",
+        "note": "VPC and network resources"
+       }
+      ]
+     },
+     {
+      "name": "Kubernetes-Manifests-file",
+      "children": [
+       {
+        "name": "Backend",
+        "children": [
+         {
+          "name": "deployment.yaml",
+          "note": "Backend deployment"
+         },
+         {
+          "name": "service.yaml"
+         }
+        ]
+       },
+       {
+        "name": "Database",
+        "children": [
+         {
+          "name": "deployment.yaml",
+          "note": "Database deployment"
+         },
+         {
+          "name": "pv.yaml",
+          "note": "Persistent volume"
+         },
+         {
+          "name": "pvc.yaml",
+          "note": "Persistent volume claim"
+         },
+         {
+          "name": "secrets.yaml",
+          "note": "Name only; contents not shown"
+         },
+         {
+          "name": "service.yaml"
+         }
+        ]
+       },
+       {
+        "name": "Frontend",
+        "children": [
+         {
+          "name": "deployment.yaml",
+          "note": "Frontend deployment"
+         },
+         {
+          "name": "service.yaml"
+         }
+        ]
+       },
+       {
+        "name": "ingress.yaml",
+        "note": "Ingress for the app"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "slug": "two-tier-flask",
+   "title": "Two-Tier Flask App with Docker and Jenkins CI/CD",
+   "date": "04/2025",
+   "kind": "Course project",
+   "github": "https://github.com/Yashraj-Garnayak/two-tier-flask-app",
+   "tagline": "Based on a course project: a Flask and MySQL app packaged with Docker, Docker Compose and a Jenkins pipeline.",
+   "badges": [
+    {
+     "name": "Python",
+     "mark": "Py"
+    },
+    {
+     "name": "Flask",
+     "mark": "FL"
+    },
+    {
+     "name": "MySQL",
+     "mark": "MY"
+    },
+    {
+     "name": "Docker",
+     "mark": "DK"
+    },
+    {
+     "name": "Docker Compose",
+     "mark": "DC"
+    },
+    {
+     "name": "Jenkins",
+     "mark": "JK"
+    },
+    {
+     "name": "Trivy",
+     "mark": "TR"
+    },
+    {
+     "name": "Docker Hub",
+     "mark": "DH"
+    }
+   ],
+   "overview": [
+    "This project is based on a course project. It is a small Flask web app that saves messages to a MySQL database and shows them on a page.",
+    "I containerised the app with a multi-stage Dockerfile. Docker Compose runs the Flask app and MySQL together on one network. The Compose file starts MySQL 5.7 and the Flask app on port 5000.",
+    "I followed a course Jenkins pipeline. It runs a Trivy scan, builds the image, pushes it to Docker Hub and deploys with Docker Compose."
+   ],
+   "card_explain": [
+    "Based on a course project: a Flask app that saves messages to MySQL.",
+    "Docker builds the app image. Docker Compose starts it with MySQL.",
+    "The multi-stage Dockerfile builds dependencies first, then copies them to a slim image.",
+    "The Jenkins pipeline scans, builds, pushes to Docker Hub and deploys."
+   ],
+   "how": [
+    {
+     "heading": "Flask app",
+     "text": "app.py reads the MySQL settings from environment variables. It creates a messages table if the table does not exist yet."
+    },
+    {
+     "heading": "Multi-stage Dockerfile",
+     "text": "Dockerfile-multistage has a build stage that installs the Python requirements. A slim Python stage then copies the installed packages and the app."
+    },
+    {
+     "heading": "Docker Compose",
+     "text": "docker-compose.yml starts a MySQL 5.7 container, which loads message.sql when it first starts. The Flask container waits for MySQL and serves port 5000."
+    },
+    {
+     "heading": "Jenkins pipeline",
+     "text": "The Jenkinsfile clones the repository, runs a Trivy file system scan, builds the image and pushes it to Docker Hub. It then runs docker compose up for the Flask service."
+    }
+   ],
+   "visual": {
+    "title": "From code to deploy.",
+    "steps": [
+     {
+      "label": "Clone code",
+      "caption": "The pipeline clones the app repository from Git."
+     },
+     {
+      "label": "Scan files",
+      "caption": "Trivy scans the file system for problems."
+     },
+     {
+      "label": "Build image",
+      "caption": "Docker builds the Flask app image."
+     },
+     {
+      "label": "Push to Docker Hub",
+      "caption": "The image is pushed to Docker Hub."
+     },
+     {
+      "label": "Deploy",
+      "caption": "Docker Compose starts the Flask service with MySQL."
+     }
+    ]
+   },
+   "files": {
+    "note": "The full list of repository files, with no files left out.",
+    "tree": [
+     {
+      "name": "Dockerfile",
+      "note": "Single-stage Dockerfile"
+     },
+     {
+      "name": "Dockerfile-multistage",
+      "note": "Two-stage build: dependencies, then a slim image"
+     },
+     {
+      "name": "Jenkinsfile",
+      "note": "Course pipeline: scan, build, push, deploy"
+     },
+     {
+      "name": "Makefile"
+     },
+     {
+      "name": "README.md"
+     },
+     {
+      "name": "app.py",
+      "note": "Flask app; reads MySQL settings from environment"
+     },
+     {
+      "name": "docker-compose.yml",
+      "note": "MySQL and Flask services"
+     },
+     {
+      "name": "message.sql",
+      "note": "SQL file loaded by the MySQL container"
+     },
+     {
+      "name": "requirements.txt",
+      "note": "Python packages"
+     },
+     {
+      "name": "templates",
+      "children": [
+       {
+        "name": "index.html"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "slug": "unity-car-game",
+   "title": "3D Car Game in Unity",
+   "date": "2026",
+   "kind": "Personal project",
+   "github": "https://github.com/Yashraj-Garnayak/Car_game_unity_project",
+   "tagline": "A 3D driving game in Unity, built with Claude through the Model Context Protocol while I learned Unity.",
+   "badges": [
+    {
+     "name": "Unity",
+     "mark": "U"
+    },
+    {
+     "name": "C#",
+     "mark": "C#"
+    },
+    {
+     "name": "Claude and MCP",
+     "mark": "MC"
+    },
+    {
+     "name": "Unity Input System",
+     "mark": "IS"
+    },
+    {
+     "name": "Unity UI",
+     "mark": "UI"
+    },
+    {
+     "name": "Universal Render Pipeline",
+     "mark": "RP"
+    }
+   ],
+   "overview": [
+    "This is a 3D driving game made in Unity. I built it by driving Unity through Claude and the Model Context Protocol (MCP), while I was learning Unity. I built on the Blender modelling skills from my Bachelor's degree.",
+    "The game is a race between a player car and an AI rival on a closed track. Each car uses a raycast-based arcade controller with suspension rays, grip, drift and nitro. A race manager runs the race from menu and countdown to racing and finish, with two laps by default.",
+    "The car models and textures are third-party assets. The game's scripts are in Assets/Game/Scripts."
+   ],
+   "card_explain": [
+    "A 3D driving game: you race a car against an AI rival.",
+    "The player drives with the keyboard. The AI follows the racing line.",
+    "A race manager runs menu, countdown, racing and finish states.",
+    "Two laps by default. The first car to finish the laps wins.",
+    "Built with Claude through MCP while I learned Unity."
+   ],
+   "how": [
+    {
+     "heading": "Car controller",
+     "text": "CarController.cs is an arcade car built on a Rigidbody. Four suspension rays keep the wheels on the track, and the script handles grip, drift and nitro."
+    },
+    {
+     "heading": "Player input",
+     "text": "PlayerDriver.cs reads the keyboard with Unity's Input System. W and S or the arrow keys control throttle, A and D or the arrows steer, space is the handbrake, left shift is nitro and R resets the car."
+    },
+    {
+     "heading": "AI driver",
+     "text": "AIDriver.cs follows the racing line with pure pursuit. It brakes before corners, based on the safe speed for each corner."
+    },
+    {
+     "heading": "Track and race",
+     "text": "Track.cs stores the closed racing line and a safe speed for each point, based on the radius of the curve. RaceManager.cs moves the race through the states Menu, Countdown, Racing, Paused and Finished."
+    },
+    {
+     "heading": "Camera and HUD",
+     "text": "ChaseCamera.cs has three camera views and shakes the view on impacts. RaceUI.cs builds the HUD and menus in code, so no UI prefab is needed."
+    }
+   ],
+   "visual": {
+    "title": "One race, step by step.",
+    "steps": [
+     {
+      "label": "Keyboard input",
+      "caption": "PlayerDriver reads the keys and sends throttle, steering and nitro to the car."
+     },
+     {
+      "label": "Car physics",
+      "caption": "CarController applies suspension rays, grip, drift and nitro each physics step."
+     },
+     {
+      "label": "Race state",
+      "caption": "RaceManager moves from countdown to racing and counts each car's laps."
+     },
+     {
+      "label": "AI driving",
+      "caption": "AIDriver steers along the racing line and brakes for corners."
+     },
+     {
+      "label": "Finish",
+      "caption": "The first car to complete the set laps is the winner."
+     }
+    ]
+   },
+   "files": {
+    "note": "Shortened: the car, track and texture asset folders are collapsed and their file names are not listed; lock files are left out.",
+    "tree": [
+     {
+      "name": ".gitignore"
+     },
+     {
+      "name": "Assets",
+      "children": [
+       {
+        "name": "Cars",
+        "note": "Third-party car model and texture assets",
+        "children": []
+       },
+       {
+        "name": "DriftTrack",
+        "note": "Track assets: 42 files",
+        "children": []
+       },
+       {
+        "name": "Game",
+        "children": [
+         {
+          "name": "Materials",
+          "note": "14 files",
+          "children": []
+         },
+         {
+          "name": "Prefabs",
+          "note": "4 files",
+          "children": []
+         },
+         {
+          "name": "Scripts",
+          "children": [
+           {
+            "name": "AIDriver.cs",
+            "note": "AI driver on the racing line"
+           },
+           {
+            "name": "CarController.cs",
+            "note": "Arcade car: suspension, grip, drift, nitro"
+           },
+           {
+            "name": "ChaseCamera.cs",
+            "note": "Chase camera views and shake"
+           },
+           {
+            "name": "PlayerDriver.cs",
+            "note": "Keyboard input for the player car"
+           },
+           {
+            "name": "RaceManager.cs",
+            "note": "Race states, laps and winner"
+           },
+           {
+            "name": "RaceUI.cs",
+            "note": "HUD and menus built in code"
+           },
+           {
+            "name": "Track.cs",
+            "note": "Racing line and safe speeds"
+           }
+          ]
+         },
+         {
+          "name": "Textures",
+          "note": "4 files",
+          "children": []
+         },
+         {
+          "name": "RaceVolume.asset"
+         }
+        ]
+       },
+       {
+        "name": "InputSystem_Actions.inputactions",
+        "note": "Input action bindings"
+       },
+       {
+        "name": "Readme.asset"
+       },
+       {
+        "name": "Scenes",
+        "children": [
+         {
+          "name": "SampleScene.unity",
+          "note": "Scene file"
+         }
+        ]
+       },
+       {
+        "name": "Settings",
+        "note": "Render pipeline and quality settings: 14 files",
+        "children": []
+       },
+       {
+        "name": "TutorialInfo",
+        "note": "Unity package files: 18 files",
+        "children": []
+       }
+      ]
+     },
+     {
+      "name": "Packages",
+      "children": [
+       {
+        "name": "manifest.json",
+        "note": "Unity package list"
+       }
+      ]
+     },
+     {
+      "name": "ProjectSettings",
+      "note": "Unity project settings files",
+      "children": []
+     }
+    ]
+   }
+  },
+  {
+   "slug": "matrix-cryptography",
+   "title": "Cryptography with matrices",
+   "date": "05/2024",
+   "kind": "Personal project",
+   "github": "https://github.com/Yashraj-Garnayak/Small-project-on-Cryptography",
+   "tagline": "A small Python encoder and decoder that shuffles matrices to hide a message, then uses a key to recover it.",
+   "badges": [
+    {
+     "name": "Python",
+     "mark": "Py"
+    },
+    {
+     "name": "NumPy",
+     "mark": "NP"
+    },
+    {
+     "name": "Random shuffling",
+     "mark": "RS"
+    },
+    {
+     "name": "Matrix indexing",
+     "mark": "MI"
+    }
+   ],
+   "overview": [
+    "This is a personal project from 05/2024. It is a small Python project that encodes a message by shuffling matrices, and decodes it with a secret key.",
+    "Encoder.py shuffles the columns and rows of a character matrix at random, then reads out the characters by their positions. Decoder.py uses the key to put the matrices back in the same order and recover the message. The shared matrices are in matrixvariables.py.",
+    "The README describes the project as educational. A second folder, Version 1.1, holds another version of the code with its own main.py and matrix_variables.py."
+   ],
+   "card_explain": [
+    "A small Python project that hides a message in shuffled matrices.",
+    "The encoder shuffles rows and columns at random and returns a key.",
+    "The decoder uses the key to put the matrices back in order.",
+    "Written in Python, with NumPy for the matrix work.",
+    "The README describes it as an educational project."
+   ],
+   "how": [
+    {
+     "heading": "Character matrix",
+     "text": "matrixvariables.py defines a main matrix of characters and a 3 by 3 indexing matrix holding the numbers 0 to 8."
+    },
+    {
+     "heading": "Shuffling",
+     "text": "encodestep1 in Encoder.py shuffles the columns and the rows of the main matrix with random orders. It returns those orders with the shuffled matrix."
+    },
+    {
+     "heading": "Reading characters",
+     "text": "encodestep2 takes a list of coordinates, looks up the character at each one, and joins them into a string."
+    },
+    {
+     "heading": "The key",
+     "text": "The key holds the column and row order of the indexing matrix. Decoder.py splits the key into its column and row parts."
+    },
+    {
+     "heading": "Decoding",
+     "text": "Decoder.py splits the cipher text into parts with dissect. It then rearranges the matrix with the key to read the message back."
+    }
+   ],
+   "visual": {
+    "title": "Encode, then decode.",
+    "steps": [
+     {
+      "label": "Read matrices",
+      "caption": "matrixvariables.py supplies the character and index matrices."
+     },
+     {
+      "label": "Shuffle",
+      "caption": "The encoder shuffles the columns and rows at random."
+     },
+     {
+      "label": "Read positions",
+      "caption": "Characters at the shuffled coordinates are joined into the cipher text."
+     },
+     {
+      "label": "Keep the key",
+      "caption": "The key records the shuffle order, which the decoder needs."
+     },
+     {
+      "label": "Decode",
+      "caption": "The decoder uses the key to rebuild the matrix order and read the message."
+     }
+    ]
+   },
+   "files": {
+    "note": "The full list of repository files, with no files left out.",
+    "tree": [
+     {
+      "name": "README.md"
+     },
+     {
+      "name": "Cryptography Project",
+      "children": [
+       {
+        "name": "Decoder.py",
+        "note": "Recovers the message with the key"
+       },
+       {
+        "name": "Encoder.py",
+        "note": "Shuffles the matrices and builds the cipher text"
+       },
+       {
+        "name": "matrixvariables.py",
+        "note": "Character and index matrices"
+       }
+      ]
+     },
+     {
+      "name": "Version 1.1",
+      "children": [
+       {
+        "name": "main.py"
+       },
+       {
+        "name": "matrix_variables.py"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "slug": "portfolio-hero",
+   "title": "This portfolio’s hero animation",
+   "date": "2026",
+   "kind": "Personal project",
+   "github": null,
+   "tagline": "A scroll-driven 3D bust made from my own pictures, rendered as image frames and played on this portfolio.",
+   "badges": [
+    {
+     "name": "Blender",
+     "mark": "Bl"
+    },
+    {
+     "name": "Python",
+     "mark": "Py"
+    },
+    {
+     "name": "JavaScript",
+     "mark": "JS"
+    },
+    {
+     "name": "HTML",
+     "mark": "HT"
+    },
+    {
+     "name": "CSS",
+     "mark": "CS"
+    },
+    {
+     "name": "Meshy (image to 3D)",
+     "mark": "Me"
+    },
+    {
+     "name": "Claude",
+     "mark": "CL"
+    }
+   ],
+   "overview": [
+    "This is the animated hero section at the top of this portfolio. I made a bust of myself from my own pictures with Meshy image-to-3D, then fitted it in Blender. I built the page with Claude.",
+    "The 3D scene is built from Python code that runs in Blender. The code renders landscape and portrait frames. It also renders an opening sequence, in which headphones and glasses fall onto the bust, and an endless loop that keeps the sphere moving.",
+    "The page is plain HTML, CSS and JavaScript. It plays the picture frames as the visitor scrolls. The colour palette in the page matches the one used in the render code."
+   ],
+   "card_explain": [
+    "An animated 3D bust of me, shown at the top of this portfolio.",
+    "Made from my own pictures with Meshy, then fitted in Blender.",
+    "Blender renders the scene as image frames from Python code.",
+    "The page plays the frames as you scroll. No 3D engine runs in the browser.",
+    "Built with Claude in plain HTML, CSS and JavaScript."
+   ],
+   "how": [
+    {
+     "heading": "Rendering",
+     "text": "source/render.py builds the scene in code and renders it with Blender in the background. Landscape frames go to frames/d and portrait frames go to frames/m."
+    },
+    {
+     "heading": "Fitting the face",
+     "text": "source/fit_face.py fits the bust's face to a reference picture. It finds the matching camera, warps the face and projects the picture onto it."
+    },
+    {
+     "heading": "Accessories",
+     "text": "source/accessories.py builds the headphones on the bust from code, using measured ear positions."
+    },
+    {
+     "heading": "Opening sequence",
+     "text": "source/drop.py animates the headphones falling onto the head and bouncing. Then the glasses fall, bounce and settle."
+    },
+    {
+     "heading": "Scroll playback",
+     "text": "main.js sets the frame counts, the opening timing and the loop. It plays the picture frames as the page scrolls."
+    }
+   ],
+   "visual": {
+    "title": "From pictures to scroll.",
+    "steps": [
+     {
+      "label": "Fit the face",
+      "caption": "The bust's face is fitted to my reference picture."
+     },
+     {
+      "label": "Add accessories",
+      "caption": "Headphones and glasses are built from code on the bust."
+     },
+     {
+      "label": "Render frames",
+      "caption": "render.py renders landscape and portrait frames in Blender."
+     },
+     {
+      "label": "Opening sequence",
+      "caption": "Headphones and glasses fall onto the bust, bounce and settle."
+     },
+     {
+      "label": "Scroll playback",
+      "caption": "main.js plays the frames as the visitor scrolls the page."
+     }
+    ]
+   },
+   "files": {
+    "note": "Shortened: only the main page files, the frame folders and four source scripts are listed. Other source and asset files are left out.",
+    "tree": [
+     {
+      "name": "index.html",
+      "note": "Page structure"
+     },
+     {
+      "name": "main.js",
+      "note": "Scroll playback and timing"
+     },
+     {
+      "name": "styles.css",
+      "note": "Colours and layout"
+     },
+     {
+      "name": "frames",
+      "children": [
+       {
+        "name": "d",
+        "note": "160 landscape frames",
+        "children": []
+       },
+       {
+        "name": "m",
+        "note": "80 portrait frames",
+        "children": []
+       },
+       {
+        "name": "intro",
+        "children": [
+         {
+          "name": "d",
+          "note": "49 opening pictures",
+          "children": []
+         },
+         {
+          "name": "m",
+          "note": "49 opening pictures",
+          "children": []
+         }
+        ]
+       },
+       {
+        "name": "loop",
+        "children": [
+         {
+          "name": "d",
+          "note": "48 loop pictures",
+          "children": []
+         },
+         {
+          "name": "m",
+          "note": "48 loop pictures",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "source",
+      "children": [
+       {
+        "name": "render.py",
+        "note": "Builds and renders the scene"
+       },
+       {
+        "name": "accessories.py",
+        "note": "Headphones and other bust accessories"
+       },
+       {
+        "name": "drop.py",
+        "note": "Opening animation"
+       },
+       {
+        "name": "fit_face.py",
+        "note": "Fits the face to the reference picture"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

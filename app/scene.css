@@ -1,0 +1,9 @@
+/* the WebGL canvas (rack, contact ring) sits behind every section; the hero's own background covers it */
+body { background: transparent; }
+.scene3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.scene3d canvas { display: block; width: 100%; height: 100%; }
+
+/* section transitions: headings and blocks swing up in 3D as they arrive */
+/* the top tips away (positive angle): tipping it towards the viewer magnifies tall blocks and widens phones */
+html.scrub .reveal { transform-origin: 50% 100%; transform: perspective(900px) translateY(4rem) rotateX(38deg) scale(.94); }
+html.scrub .reveal.in, html.scrub .reveal:focus-within { transform: none; }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>Cryptography with matrices · Yashraj Garnayak</title>
+  <meta name="description" content="A small Python encoder and decoder that shuffles matrices to hide a message, then uses a key to recover it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Personal project · 05/2024</p>
+      <h1 id="title">Cryptography with matrices</h1>
+      <p class="tagline">A small Python encoder and decoder that shuffles matrices to hide a message, then uses a key to recover it.</p>
+      <h2 class="sr">Skills used</h2>
+      <ul class="badges"><li><span class="medal" aria-hidden="true"><b>Py</b></span><span>Python</span></li><li><span class="medal" aria-hidden="true"><b>NP</b></span><span>NumPy</span></li><li><span class="medal" aria-hidden="true"><b>RS</b></span><span>Random shuffling</span></li><li><span class="medal" aria-hidden="true"><b>MI</b></span><span>Matrix indexing</span></li></ul>
+      <p class="actions"><a class="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a><a class="pill ghost" href="https://github.com/Yashraj-Garnayak/Small-project-on-Cryptography">View on GitHub <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="visual" aria-labelledby="visual-h">
+      <p class="eyebrow">Video walkthrough</p>
+      <h2 id="visual-h">Encode, then decode.</h2>
+      <p class="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
+      <div class="player glass" data-seconds="4">
+        <div class="screen"><ol class="flow"><li><span class="orb" aria-hidden="true">1</span><b>Read matrices</b><span class="say">matrixvariables.py supplies the character and index matrices.</span></li><li><span class="orb" aria-hidden="true">2</span><b>Shuffle</b><span class="say">The encoder shuffles the columns and rows at random.</span></li><li><span class="orb" aria-hidden="true">3</span><b>Read positions</b><span class="say">Characters at the shuffled coordinates are joined into the cipher text.</span></li><li><span class="orb" aria-hidden="true">4</span><b>Keep the key</b><span class="say">The key records the shuffle order, which the decoder needs.</span></li><li><span class="orb" aria-hidden="true">5</span><b>Decode</b><span class="say">The decoder uses the key to rebuild the matrix order and read the message.</span></li></ol><p class="caption" aria-live="polite"></p></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="play" aria-label="Play">▶</button>
+          <button type="button" class="next" aria-label="Next step">›</button>
+          <div class="segments"><button type="button" class="seg" aria-label="Step 1: Read matrices"><i></i></button><button type="button" class="seg" aria-label="Step 2: Shuffle"><i></i></button><button type="button" class="seg" aria-label="Step 3: Read positions"><i></i></button><button type="button" class="seg" aria-label="Step 4: Keep the key"><i></i></button><button type="button" class="seg" aria-label="Step 5: Decode"><i></i></button></div>
+          <span class="count" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="eyebrow">Overview</p>
+      <h2 id="about-h">What it <em>is.</em></h2>
+      <div class="prose"><p>This is a personal project from 05/2024. It is a small Python project that encodes a message by shuffling matrices, and decodes it with a secret key.</p><p>Encoder.py shuffles the columns and rows of a character matrix at random, then reads out the characters by their positions. Decoder.py uses the key to put the matrices back in the same order and recover the message. The shared matrices are in matrixvariables.py.</p><p>The README describes the project as educational. A second folder, Version 1.1, holds another version of the code with its own main.py and matrix_variables.py.</p></div>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <p class="eyebrow">Inside</p>
+      <h2 id="how-h">How it <em>works.</em></h2>
+      <ol class="how"><li class="glass"><h3>Character matrix</h3><p>matrixvariables.py defines a main matrix of characters and a 3 by 3 indexing matrix holding the numbers 0 to 8.</p></li><li class="glass"><h3>Shuffling</h3><p>encodestep1 in Encoder.py shuffles the columns and the rows of the main matrix with random orders. It returns those orders with the shuffled matrix.</p></li><li class="glass"><h3>Reading characters</h3><p>encodestep2 takes a list of coordinates, looks up the character at each one, and joins them into a string.</p></li><li class="glass"><h3>The key</h3><p>The key holds the column and row order of the indexing matrix. Decoder.py splits the key into its column and row parts.</p></li><li class="glass"><h3>Decoding</h3><p>Decoder.py splits the cipher text into parts with dissect. It then rearranges the matrix with the key to read the message back.</p></li></ol>
+    </section>
+
+    <section aria-labelledby="files-h">
+      <p class="eyebrow">Files</p>
+      <h2 id="files-h">File <em>hierarchy.</em></h2>
+      <p class="lead">The full list of repository files, with no files left out.</p>
+      <div class="explorer glass">
+        <p class="bar"><i></i><i></i><i></i>matrix-cryptography/</p>
+        <div class="tree" tabindex="0" role="group" aria-label="File list"><ul><li><span class="file">README.md</span></li><li><details open><summary><span class="dir">Cryptography Project/</span></summary><ul><li><span class="file">Decoder.py</span> <span class="note">Recovers the message with the key</span></li><li><span class="file">Encoder.py</span> <span class="note">Shuffles the matrices and builds the cipher text</span></li><li><span class="file">matrixvariables.py</span> <span class="note">Character and index matrices</span></li></ul></details></li><li><details open><summary><span class="dir">Version 1.1/</span></summary><ul><li><span class="file">main.py</span></li><li><span class="file">matrix_variables.py</span></li></ul></details></li></ul></div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="glass" href="unity-car-game.html"><small>Previous project</small>3D Car Game in Unity</a>
+      <a class="glass" href="portfolio-hero.html"><small>Next project</small>This portfolio’s hero animation</a>
+    </nav>
+  </main>
+</body>
+</html>

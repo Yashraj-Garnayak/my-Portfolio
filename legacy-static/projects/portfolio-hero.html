@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>This portfolio’s hero animation · Yashraj Garnayak</title>
+  <meta name="description" content="A scroll-driven 3D bust made from my own pictures, rendered as image frames and played on this portfolio.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffc21a' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">+</span><span>Yashraj Garnayak<small>Cloud &amp; DevOps</small></span></a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Personal project · 2026</p>
+      <h1 id="title">This portfolio’s hero animation</h1>
+      <p class="tagline">A scroll-driven 3D bust made from my own pictures, rendered as image frames and played on this portfolio.</p>
+      <h2 class="sr">Skills used</h2>
+      <ul class="badges"><li><span class="medal" aria-hidden="true"><b>Bl</b></span><span>Blender</span></li><li><span class="medal" aria-hidden="true"><b>Py</b></span><span>Python</span></li><li><span class="medal" aria-hidden="true"><b>JS</b></span><span>JavaScript</span></li><li><span class="medal" aria-hidden="true"><b>HT</b></span><span>HTML</span></li><li><span class="medal" aria-hidden="true"><b>CS</b></span><span>CSS</span></li><li><span class="medal" aria-hidden="true"><b>Me</b></span><span>Meshy (image to 3D)</span></li><li><span class="medal" aria-hidden="true"><b>CL</b></span><span>Claude</span></li></ul>
+      <p class="actions"><a class="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a></p>
+    </section>
+
+    <section id="visual" aria-labelledby="visual-h">
+      <p class="eyebrow">Video walkthrough</p>
+      <h2 id="visual-h">From pictures to scroll.</h2>
+      <p class="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
+      <div class="player glass" data-seconds="4">
+        <div class="screen"><ol class="flow"><li><span class="orb" aria-hidden="true">1</span><b>Fit the face</b><span class="say">The bust&#x27;s face is fitted to my reference picture.</span></li><li><span class="orb" aria-hidden="true">2</span><b>Add accessories</b><span class="say">Headphones and glasses are built from code on the bust.</span></li><li><span class="orb" aria-hidden="true">3</span><b>Render frames</b><span class="say">render.py renders landscape and portrait frames in Blender.</span></li><li><span class="orb" aria-hidden="true">4</span><b>Opening sequence</b><span class="say">Headphones and glasses fall onto the bust, bounce and settle.</span></li><li><span class="orb" aria-hidden="true">5</span><b>Scroll playback</b><span class="say">main.js plays the frames as the visitor scrolls the page.</span></li></ol><p class="caption" aria-live="polite"></p></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="play" aria-label="Play">▶</button>
+          <button type="button" class="next" aria-label="Next step">›</button>
+          <div class="segments"><button type="button" class="seg" aria-label="Step 1: Fit the face"><i></i></button><button type="button" class="seg" aria-label="Step 2: Add accessories"><i></i></button><button type="button" class="seg" aria-label="Step 3: Render frames"><i></i></button><button type="button" class="seg" aria-label="Step 4: Opening sequence"><i></i></button><button type="button" class="seg" aria-label="Step 5: Scroll playback"><i></i></button></div>
+          <span class="count" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <p class="eyebrow">Overview</p>
+      <h2 id="about-h">What it <em>is.</em></h2>
+      <div class="prose"><p>This is the animated hero section at the top of this portfolio. I made a bust of myself from my own pictures with Meshy image-to-3D, then fitted it in Blender. I built the page with Claude.</p><p>The 3D scene is built from Python code that runs in Blender. The code renders landscape and portrait frames. It also renders an opening sequence, in which headphones and glasses fall onto the bust, and an endless loop that keeps the sphere moving.</p><p>The page is plain HTML, CSS and JavaScript. It plays the picture frames as the visitor scrolls. The colour palette in the page matches the one used in the render code.</p></div>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <p class="eyebrow">Inside</p>
+      <h2 id="how-h">How it <em>works.</em></h2>
+      <ol class="how"><li class="glass"><h3>Rendering</h3><p>source/render.py builds the scene in code and renders it with Blender in the background. Landscape frames go to frames/d and portrait frames go to frames/m.</p></li><li class="glass"><h3>Fitting the face</h3><p>source/fit_face.py fits the bust&#x27;s face to a reference picture. It finds the matching camera, warps the face and projects the picture onto it.</p></li><li class="glass"><h3>Accessories</h3><p>source/accessories.py builds the headphones on the bust from code, using measured ear positions.</p></li><li class="glass"><h3>Opening sequence</h3><p>source/drop.py animates the headphones falling onto the head and bouncing. Then the glasses fall, bounce and settle.</p></li><li class="glass"><h3>Scroll playback</h3><p>main.js sets the frame counts, the opening timing and the loop. It plays the picture frames as the page scrolls.</p></li></ol>
+    </section>
+
+    <section aria-labelledby="files-h">
+      <p class="eyebrow">Files</p>
+      <h2 id="files-h">File <em>hierarchy.</em></h2>
+      <p class="lead">Shortened: only the main page files, the frame folders and four source scripts are listed. Other source and asset files are left out.</p>
+      <div class="explorer glass">
+        <p class="bar"><i></i><i></i><i></i>portfolio-hero/</p>
+        <div class="tree" tabindex="0" role="group" aria-label="File list"><ul><li><span class="file">index.html</span> <span class="note">Page structure</span></li><li><span class="file">main.js</span> <span class="note">Scroll playback and timing</span></li><li><span class="file">styles.css</span> <span class="note">Colours and layout</span></li><li><details open><summary><span class="dir">frames/</span></summary><ul><li><span class="dir">d/</span> <span class="note">160 landscape frames</span></li><li><span class="dir">m/</span> <span class="note">80 portrait frames</span></li><li><details><summary><span class="dir">intro/</span></summary><ul><li><span class="dir">d/</span> <span class="note">49 opening pictures</span></li><li><span class="dir">m/</span> <span class="note">49 opening pictures</span></li></ul></details></li><li><details><summary><span class="dir">loop/</span></summary><ul><li><span class="dir">d/</span> <span class="note">48 loop pictures</span></li><li><span class="dir">m/</span> <span class="note">48 loop pictures</span></li></ul></details></li></ul></details></li><li><details open><summary><span class="dir">source/</span></summary><ul><li><span class="file">render.py</span> <span class="note">Builds and renders the scene</span></li><li><span class="file">accessories.py</span> <span class="note">Headphones and other bust accessories</span></li><li><span class="file">drop.py</span> <span class="note">Opening animation</span></li><li><span class="file">fit_face.py</span> <span class="note">Fits the face to the reference picture</span></li></ul></details></li></ul></div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a class="glass" href="matrix-cryptography.html"><small>Previous project</small>Cryptography with matrices</a>
+      <a class="glass" href="predictive-cdn-cache.html"><small>Next project</small>Predictive CDN Cache Simulator</a>
+    </nav>
+  </main>
+</body>
+</html>

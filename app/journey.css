@@ -1,0 +1,47 @@
+.timeline { position: relative; list-style: none; display: grid; gap: 1rem; max-width: 52rem; margin-top: 3rem; padding-left: 2rem; }
+/* grey track, with the gold line drawn over it */
+.timeline::before, .timeline::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); }
+.timeline::after { width: 2px; background: var(--gold); transform-origin: top; }
+.timeline > li { position: relative; }
+.timeline > li::before { content: ""; position: absolute; left: calc(-2rem - 4px); top: 1.6rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+
+.journey-card { height: 100%; padding: 1.25rem 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 1.5rem; overflow-wrap: anywhere; transition: background-color .25s, border-color .25s; }
+.journey-when { margin-bottom: .25rem; color: var(--gold); font-size: .875rem; font-weight: 700; }
+
+.journey-card:focus { background: #ffc21a; border-color: #ffc21a; }
+.journey-card:focus, .journey-card:focus * { color: #000; }
+@media (hover: hover) {
+  .journey-card:hover { background: #ffc21a; border-color: #ffc21a; }
+  .journey-card:hover, .journey-card:hover * { color: #000; }
+}
+.journey-card ::selection { background: #000; color: #fff; }
+
+/* The server rack. lib/scene.js adds html.rack only when it can draw it (WebGL, motion allowed),
+   so everywhere else the journey stays one column. Phones get no rack. */
+.rack-slot { display: none; }
+@media (min-width: 1000px) and (orientation: landscape) {
+  html.rack .timeline { margin-bottom: 40svh; }
+  html.rack #journey { display: grid; grid-template-columns: minmax(0, 46rem) minmax(18rem, 1fr); column-gap: 3rem; align-content: start; }
+  html.rack #journey > :not(.rack-slot) { grid-column: 1; }
+  html.rack .rack-slot { display: block; grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 14vh; height: 72vh; }
+}
+
+/* Scroll-driven draw. The insets shrink the view to a line 60% down the screen, so the gold tip stays on it
+   and each entry appears as that line crosses its first quarter. The margin under the list gives the
+   scroll that the last entry needs. Elsewhere everything is simply visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the room below lets the last entry cross the line even when the next section slides over a pinned journey */
+    .timeline { view-timeline: --journey block; view-timeline-inset: 60% 40%; margin-bottom: 40svh; }
+    .timeline::after { animation: journey-draw linear both; animation-timeline: --journey; }
+    .timeline > li { animation: journey-step linear both; animation-timeline: view(block 60% 40%); animation-range: cover 0% cover 25%; }
+    /* a hovered or tabbed-to entry must never stay faded */
+    .timeline > li:focus-within, .timeline > li:hover { animation: none; }
+  }
+}
+@keyframes journey-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes journey-step { from { opacity: .15; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-card { transition: none; }
+}
