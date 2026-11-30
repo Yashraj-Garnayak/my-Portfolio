@@ -18,8 +18,7 @@ import './skills.css';
 import './work.css';
 import './scene.css';
 
-export const dynamic = 'force-dynamic';
-
+// Static: content/*.json and media/ are read at build time, so edits there need a rebuild (shortcut: no revalidate timer).
 export default async function Home() {
   const [site, projects] = await Promise.all([getSite(), getProjects()]);
   return (

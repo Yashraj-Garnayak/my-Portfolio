@@ -1,10 +1,11 @@
 // The skills used on a project page, as colourful CSS keycaps (server component: no JS, no canvas).
 import table from '@/lib/skill-icons.json';
+import BadgeLean from './BadgeLean';
 import { badgeKey, capColours } from '@/lib/keyboard-layout';
 
 export default function Badges({ badges }) {
   return (
-    <ul className="badges">
+    <BadgeLean>
       {badges.map((b) => {
         const { icon, hex, text } = badgeKey(b, table.skills);
         const { cap, ink } = capColours(hex, 'brand');
@@ -17,6 +18,6 @@ export default function Badges({ badges }) {
           </li>
         );
       })}
-    </ul>
+    </BadgeLean>
   );
 }

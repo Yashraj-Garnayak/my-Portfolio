@@ -36,16 +36,16 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .4rem 0 .9rem;
 .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem 1.4rem; margin: 3rem auto 0; max-width: 56rem; }
 .badges li { display: grid; justify-items: center; align-content: start; gap: 1.1rem; width: 7rem; color: var(--silver); font-size: .85rem; line-height: 1.3; }
 .key { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: .9rem; color: var(--ink);
-  transform: perspective(500px) rotateX(18deg);
+  transform: perspective(500px) rotateX(var(--rx, 18deg)) rotateY(var(--ry, 0deg));
   background: var(--cap);
   background: linear-gradient(180deg, color-mix(in srgb, var(--cap), white 18%), var(--cap) 55%);
   /* the stacked shadows are the key's skirt; the first declaration is the fallback without color-mix */
   box-shadow: inset 0 2px 0 #fff6, 0 1px 0 #0006, 0 2px 0 #0006, 0 3px 0 #0006, 0 4px 0 #0006, 0 5px 0 #0006, 0 6px 0 #0006, 0 7px 0 #0006, 0 16px 18px -6px #000c;
   box-shadow: inset 0 2px 0 #fff6, 0 1px 0 color-mix(in srgb, var(--cap), black 35%), 0 2px 0 color-mix(in srgb, var(--cap), black 35%), 0 3px 0 color-mix(in srgb, var(--cap), black 35%), 0 4px 0 color-mix(in srgb, var(--cap), black 35%), 0 5px 0 color-mix(in srgb, var(--cap), black 35%), 0 6px 0 color-mix(in srgb, var(--cap), black 35%), 0 7px 0 color-mix(in srgb, var(--cap), black 35%), 0 16px 18px -6px #000c;
-  transition: transform .12s ease-out, box-shadow .12s ease-out; }
+  transition: transform .15s ease-out, box-shadow .12s ease-out; }
 .key svg { width: 54%; height: 54%; fill: currentColor; }
 .key b { font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
-.badges li:hover .key { transform: perspective(500px) rotateX(18deg) translateY(3px);
+.badges li:hover .key { transform: perspective(500px) rotateX(var(--rx, 18deg)) rotateY(var(--ry, 0deg)) translateY(3px);
   box-shadow: inset 0 2px 0 #fff6, 0 1px 0 #0006, 0 2px 0 #0006, 0 3px 0 #0006, 0 4px 0 #0006, 0 10px 14px -6px #000c;
   box-shadow: inset 0 2px 0 #fff6, 0 1px 0 color-mix(in srgb, var(--cap), black 35%), 0 2px 0 color-mix(in srgb, var(--cap), black 35%), 0 3px 0 color-mix(in srgb, var(--cap), black 35%), 0 4px 0 color-mix(in srgb, var(--cap), black 35%), 0 10px 14px -6px #000c; }
 
@@ -53,31 +53,6 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .4rem 0 .9rem;
 .pill { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .5rem 1.3rem; border-radius: 99px; background: var(--gold); color: var(--bg); text-decoration: none; font-size: .95rem; font-weight: 700; }
 .pill.ghost { background: transparent; color: var(--silver); border: 1px solid rgb(255 255 255 / .22); }
 .pill.ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-/* ---------- video-style walkthrough ---------- */
-.player { overflow: hidden; }
-.screen { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; min-height: min(30rem, 56vw); padding: 2.5rem 1.5rem; background: radial-gradient(70% 90% at 50% 40%, rgb(255 194 26 / .1), transparent 70%), #050507; }
-.flow { display: flex; align-items: flex-start; justify-content: center; }
-.flow li { position: relative; flex: 1; display: grid; justify-items: center; align-content: start; gap: .8rem; text-align: center; min-width: 0; padding-inline: .3rem; }
-.flow li b { font-size: .85rem; font-weight: 500; color: var(--gray); overflow-wrap: anywhere; }
-.flow li.now b, .flow li.done b { color: var(--silver); }
-.flow .say { display: none; }
-/* the wire between two steps, lit once the step before it has played */
-.flow li + li::before { content: ""; position: absolute; top: 1.7rem; right: calc(50% + 2.2rem); width: calc(100% - 4.4rem); height: 2px; background: var(--line); }
-.flow li.done + li::before { background: var(--gold); }
-.orb { position: relative; z-index: 1; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1.1rem; background: linear-gradient(145deg, #2a2a33, #101015); border: 1px solid rgb(255 255 255 / .18); box-shadow: 3px 3px 0 #050507, 4px 4px 0 #1d1d25, 10px 14px 22px -8px #000; color: var(--silver); font-weight: 700; transform: perspective(500px) rotateX(14deg) rotateY(-14deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1), background .4s, color .4s, box-shadow .4s; }
-.flow li.done .orb { border-color: rgb(255 194 26 / .6); }
-.flow li.now .orb { background: linear-gradient(145deg, #ffe08a, var(--gold) 50%, #d99a00); color: var(--bg); transform: perspective(500px) rotateX(0) rotateY(0) scale(1.22); box-shadow: 0 0 0 6px rgb(255 194 26 / .16), 0 0 44px -4px rgb(255 194 26 / .8); }
-.caption { min-height: 6rem; max-width: 46ch; margin-inline: auto; text-align: center; color: var(--silver); font-size: clamp(1.05rem, 2vw, 1.4rem); line-height: 1.45; }
-.controls { display: flex; align-items: center; gap: .6rem; padding: .7rem 1rem; border-top: 1px solid var(--line); background: var(--panel); }
-.controls button { font: inherit; color: var(--silver); background: transparent; border: 0; cursor: pointer; }
-.controls .prev, .controls .play, .controls .next { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line); }
-.controls .play { background: var(--gold); color: var(--bg); border-color: var(--gold); }
-.segments { flex: 1; display: flex; gap: .3rem; min-width: 0; }
-.seg { flex: 1; height: 2.75rem; padding: 0; }
-.seg i { display: block; position: relative; height: .35rem; border-radius: 9px; background: var(--line); overflow: hidden; }
-.seg i::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(var(--fill, 0)); }
-.count { flex: none; font-size: .8rem; font-variant-numeric: tabular-nums; }
 
 .prose { display: grid; gap: 1rem; max-width: 64ch; font-size: 1.12rem; }
 .how { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; counter-reset: step; margin-top: 1rem; }
@@ -114,13 +89,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .4rem 0 .9rem;
 @media (max-width: 760px) {
   header { padding: .75rem 1rem; position: static; }
   section { padding-top: 4.5rem; }
-  /* the walkthrough turns into a column on narrow screens */
-  .flow { flex-direction: column; align-items: stretch; gap: 1.5rem; }
-  .flow li { grid-template-columns: auto 1fr; justify-items: start; align-items: center; align-content: center; text-align: left; gap: 1rem; padding-left: .6rem; }
-  .flow li + li::before { top: -1.5rem; left: 2.35rem; right: auto; width: 2px; height: 1.5rem; }
-  .screen { gap: 1.75rem; }
   .badges li { width: 5.75rem; }
-  .count { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

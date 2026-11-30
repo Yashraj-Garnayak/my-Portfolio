@@ -251,13 +251,14 @@ def knitted(m):
 
 # One accent for everything worn. Most of the colour is the material's own glow, so flat glasses and
 # rounded cups look the same wherever the lights fall; the darker surface stops highlights washing out.
-accent_mat = material('accent', shade(.84), .40, .12, ACCENT, .43)
+SILVER = (204, 207, 212)  # headphones: Apple AirPods Max in silver, no glow
+accent_mat = material('accent', SILVER, .30, .88)
 # The lens front is one flat plane, so for a few scroll frames it mirrors a lamp all at once and turns
 # pale. Its own copy of the colour has no shine and takes less lamp light, with more of its own glow.
-glasses_mat = material('accent flat', shade(.62), .75, 0.0, ACCENT, .58)
+glasses_mat = material('accent flat', (14, 14, 16), .7)  # the glasses are matte black
 next(n for n in glasses_mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Specular IOR Level'].default_value = 0
-worn = [headphones(head, accent_mat, knitted(material('accent knit', shade(.84), .86, 0.0, ACCENT, .41)),
-                   metal('accent steel', tint(.15), .26)),
+worn = [headphones(head, accent_mat, knitted(material('accent knit', (220, 222, 227), .9)),
+                   metal('accent steel', (199, 202, 209), .2)),
         # the same colour as the headphones; the pixel highlights stay white
         pixel_glasses(head, glasses_mat, material('pixel white', (246, 242, 232), .4),
                       os.path.join(ROOT, 'source', 'new-bust', 'glasses-model', 'ThugLife.blend'))]

@@ -31,7 +31,7 @@ async function find(request, params) {
   }
 }
 
-const headersFor = (type, length) => ({ 'Content-Type': type, 'Content-Length': String(length), 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+const headersFor = (type, length) => ({ 'Content-Type': type, 'Content-Length': String(length), 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' });
 
 export async function GET(request, { params }) {
   const found = await find(request, params);

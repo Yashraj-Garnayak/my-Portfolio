@@ -81,31 +81,6 @@
           "text": "The first half of the hours trains the model. All hit rates are measured only on the second, held-out half."
         }
       ],
-      "visual": {
-        "title": "How one run works.",
-        "steps": [
-          {
-            "label": "Load traffic",
-            "caption": "Hourly request counts are read from PostgreSQL, or from a CSV file when PGHOST is not set."
-          },
-          {
-            "label": "Train model",
-            "caption": "The first half of the hours trains the popularity model."
-          },
-          {
-            "label": "Apply policies",
-            "caption": "LRU, LFU, Predictive and Hybrid each handle the same requests."
-          },
-          {
-            "label": "Count hits",
-            "caption": "A request is a hit if the object is already cached, otherwise it is a miss."
-          },
-          {
-            "label": "Show results",
-            "caption": "The dashboard receives hit rates and predictions over a WebSocket."
-          }
-        ]
-      },
       "files": {
         "note": "Shortened: the report folders are collapsed and the test files are counted, not listed. Lock files and .DS_Store are left out.",
         "tree": [
@@ -284,6 +259,200 @@
       }
     },
     {
+      "slug": "unity-car-game",
+      "title": "3D Car Game in Unity",
+      "date": "2026",
+      "kind": "Personal project",
+      "github": "https://github.com/Yashraj-Garnayak/Car_game_unity_project",
+      "tagline": "A 3D driving game in Unity, built with Claude through the Model Context Protocol while I learned Unity.",
+      "badges": [
+        {
+          "name": "Unity",
+          "mark": "U"
+        },
+        {
+          "name": "C#",
+          "mark": "C#"
+        },
+        {
+          "name": "Claude and MCP",
+          "mark": "MC"
+        },
+        {
+          "name": "Unity Input System",
+          "mark": "IS"
+        },
+        {
+          "name": "Unity UI",
+          "mark": "UI"
+        },
+        {
+          "name": "Universal Render Pipeline",
+          "mark": "RP"
+        }
+      ],
+      "overview": [
+        "This is a 3D driving game made in Unity. I built it by driving Unity through Claude and the Model Context Protocol (MCP), while I was learning Unity. I built on the Blender modelling skills from my Bachelor's degree.",
+        "The game is a race between a player car and an AI rival on a closed track. Each car uses a raycast-based arcade controller with suspension rays, grip, drift and nitro. A race manager runs the race from menu and countdown to racing and finish, with two laps by default.",
+        "The car models and textures are third-party assets. The game's scripts are in Assets/Game/Scripts."
+      ],
+      "card_explain": [
+        "A 3D driving game: you race a car against an AI rival.",
+        "The player drives with the keyboard. The AI follows the racing line.",
+        "A race manager runs menu, countdown, racing and finish states.",
+        "Two laps by default. The first car to finish the laps wins.",
+        "Built with Claude through MCP while I learned Unity."
+      ],
+      "how": [
+        {
+          "heading": "Car controller",
+          "text": "CarController.cs is an arcade car built on a Rigidbody. Four suspension rays keep the wheels on the track, and the script handles grip, drift and nitro."
+        },
+        {
+          "heading": "Player input",
+          "text": "PlayerDriver.cs reads the keyboard with Unity's Input System. W and S or the arrow keys control throttle, A and D or the arrows steer, space is the handbrake, left shift is nitro and R resets the car."
+        },
+        {
+          "heading": "AI driver",
+          "text": "AIDriver.cs follows the racing line with pure pursuit. It brakes before corners, based on the safe speed for each corner."
+        },
+        {
+          "heading": "Track and race",
+          "text": "Track.cs stores the closed racing line and a safe speed for each point, based on the radius of the curve. RaceManager.cs moves the race through the states Menu, Countdown, Racing, Paused and Finished."
+        },
+        {
+          "heading": "Camera and HUD",
+          "text": "ChaseCamera.cs has three camera views and shakes the view on impacts. RaceUI.cs builds the HUD and menus in code, so no UI prefab is needed."
+        }
+      ],
+      "files": {
+        "note": "Shortened: the car, track and texture asset folders are collapsed and their file names are not listed; lock files are left out.",
+        "tree": [
+          {
+            "name": ".gitignore"
+          },
+          {
+            "name": "Assets",
+            "children": [
+              {
+                "name": "Cars",
+                "note": "Third-party car model and texture assets",
+                "children": []
+              },
+              {
+                "name": "DriftTrack",
+                "note": "Track assets: 42 files",
+                "children": []
+              },
+              {
+                "name": "Game",
+                "children": [
+                  {
+                    "name": "Materials",
+                    "note": "14 files",
+                    "children": []
+                  },
+                  {
+                    "name": "Prefabs",
+                    "note": "4 files",
+                    "children": []
+                  },
+                  {
+                    "name": "Scripts",
+                    "children": [
+                      {
+                        "name": "AIDriver.cs",
+                        "note": "AI driver on the racing line"
+                      },
+                      {
+                        "name": "CarController.cs",
+                        "note": "Arcade car: suspension, grip, drift, nitro"
+                      },
+                      {
+                        "name": "ChaseCamera.cs",
+                        "note": "Chase camera views and shake"
+                      },
+                      {
+                        "name": "PlayerDriver.cs",
+                        "note": "Keyboard input for the player car"
+                      },
+                      {
+                        "name": "RaceManager.cs",
+                        "note": "Race states, laps and winner"
+                      },
+                      {
+                        "name": "RaceUI.cs",
+                        "note": "HUD and menus built in code"
+                      },
+                      {
+                        "name": "Track.cs",
+                        "note": "Racing line and safe speeds"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Textures",
+                    "note": "4 files",
+                    "children": []
+                  },
+                  {
+                    "name": "RaceVolume.asset"
+                  }
+                ]
+              },
+              {
+                "name": "InputSystem_Actions.inputactions",
+                "note": "Input action bindings"
+              },
+              {
+                "name": "Readme.asset"
+              },
+              {
+                "name": "Scenes",
+                "children": [
+                  {
+                    "name": "SampleScene.unity",
+                    "note": "Scene file"
+                  }
+                ]
+              },
+              {
+                "name": "Settings",
+                "note": "Render pipeline and quality settings: 14 files",
+                "children": []
+              },
+              {
+                "name": "TutorialInfo",
+                "note": "Unity package files: 18 files",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Packages",
+            "children": [
+              {
+                "name": "manifest.json",
+                "note": "Unity package list"
+              }
+            ]
+          },
+          {
+            "name": "ProjectSettings",
+            "note": "Unity project settings files",
+            "children": []
+          }
+        ]
+      },
+      "card": {
+        "meta": "2026",
+        "chip": null,
+        "summary": "A driving game built by driving Unity through Claude and the Model Context Protocol, while learning Unity.",
+        "file": "CarGame.cs",
+        "codeHtml": "<span class=\"tk-c\">// 3D driving game in Unity, 2026</span>\nvar project = new {\n    BuiltWith = <span class=\"tk-s\">\"Claude\"</span>,\n    Through   = <span class=\"tk-s\">\"Model Context Protocol\"</span>,\n    Goal      = <span class=\"tk-s\">\"learning Unity step by step\"</span>,\n    BuildsOn  = <span class=\"tk-s\">\"Blender modelling (Bachelor's)\"</span>\n};"
+      }
+    },
+    {
       "slug": "brain1-hackathon",
       "title": "Brain1 App Hackathon",
       "date": "2026",
@@ -324,23 +493,6 @@
           "text": "Our team won the grand prize of EUR 1,250."
         }
       ],
-      "visual": {
-        "title": "Hackathon at a glance.",
-        "steps": [
-          {
-            "label": "Team of four",
-            "caption": "I joined the Brain1 App hackathon as part of a team of four."
-          },
-          {
-            "label": "48 hours",
-            "caption": "The hackathon ran for 48 hours in 2026."
-          },
-          {
-            "label": "Grand prize",
-            "caption": "Our team won the grand prize of EUR 1,250."
-          }
-        ]
-      },
       "files": null,
       "card": {
         "meta": "48 hours, 2026",
@@ -429,31 +581,6 @@
           "text": "I created 3 IAM users with AWS managed policies. I also set a 30-day password rotation policy and turned on MFA for the root account."
         }
       ],
-      "visual": {
-        "title": "From Terraform to the cluster.",
-        "steps": [
-          {
-            "label": "Terraform builds",
-            "caption": "Terraform creates the VPC, network rules and a Jenkins EC2 server."
-          },
-          {
-            "label": "Code checks",
-            "caption": "The Jenkins pipeline runs SonarQube and the OWASP Dependency-Check scan."
-          },
-          {
-            "label": "Trivy scan",
-            "caption": "Trivy scans the files, then the image after it is built."
-          },
-          {
-            "label": "Image pushed",
-            "caption": "The Docker image is pushed to Amazon ECR under the build number."
-          },
-          {
-            "label": "Kubernetes",
-            "caption": "Manifests describe how the frontend, backend, database and ingress run."
-          }
-        ]
-      },
       "files": {
         "note": "Shortened: the frontend public and src folders are collapsed, and lock files are left out.",
         "tree": [
@@ -717,31 +844,6 @@
           "text": "The Jenkinsfile clones the repository, runs a Trivy file system scan, builds the image and pushes it to Docker Hub. It then runs docker compose up for the Flask service."
         }
       ],
-      "visual": {
-        "title": "From code to deploy.",
-        "steps": [
-          {
-            "label": "Clone code",
-            "caption": "The pipeline clones the app repository from Git."
-          },
-          {
-            "label": "Scan files",
-            "caption": "Trivy scans the file system for problems."
-          },
-          {
-            "label": "Build image",
-            "caption": "Docker builds the Flask app image."
-          },
-          {
-            "label": "Push to Docker Hub",
-            "caption": "The image is pushed to Docker Hub."
-          },
-          {
-            "label": "Deploy",
-            "caption": "Docker Compose starts the Flask service with MySQL."
-          }
-        ]
-      },
       "files": {
         "note": "The full list of repository files, with no files left out.",
         "tree": [
@@ -795,225 +897,6 @@
         "summary": "Containerised a Flask and MySQL app with a multi-stage Dockerfile and Docker Compose; followed a course Jenkins pipeline.",
         "file": "docker-compose.yml",
         "codeHtml": "<span class=\"tk-c\"># Course project, 04/2025</span>\nservices:\n  web: Flask app      <span class=\"tk-c\"># multi-stage Dockerfile</span>\n  db:  MySQL\n\n<span class=\"tk-c\"># followed a course Jenkins pipeline</span>\npipeline:\n  - Trivy scan\n  - build image\n  - push to Docker Hub\n  - deploy with Docker Compose"
-      }
-    },
-    {
-      "slug": "unity-car-game",
-      "title": "3D Car Game in Unity",
-      "date": "2026",
-      "kind": "Personal project",
-      "github": "https://github.com/Yashraj-Garnayak/Car_game_unity_project",
-      "tagline": "A 3D driving game in Unity, built with Claude through the Model Context Protocol while I learned Unity.",
-      "badges": [
-        {
-          "name": "Unity",
-          "mark": "U"
-        },
-        {
-          "name": "C#",
-          "mark": "C#"
-        },
-        {
-          "name": "Claude and MCP",
-          "mark": "MC"
-        },
-        {
-          "name": "Unity Input System",
-          "mark": "IS"
-        },
-        {
-          "name": "Unity UI",
-          "mark": "UI"
-        },
-        {
-          "name": "Universal Render Pipeline",
-          "mark": "RP"
-        }
-      ],
-      "overview": [
-        "This is a 3D driving game made in Unity. I built it by driving Unity through Claude and the Model Context Protocol (MCP), while I was learning Unity. I built on the Blender modelling skills from my Bachelor's degree.",
-        "The game is a race between a player car and an AI rival on a closed track. Each car uses a raycast-based arcade controller with suspension rays, grip, drift and nitro. A race manager runs the race from menu and countdown to racing and finish, with two laps by default.",
-        "The car models and textures are third-party assets. The game's scripts are in Assets/Game/Scripts."
-      ],
-      "card_explain": [
-        "A 3D driving game: you race a car against an AI rival.",
-        "The player drives with the keyboard. The AI follows the racing line.",
-        "A race manager runs menu, countdown, racing and finish states.",
-        "Two laps by default. The first car to finish the laps wins.",
-        "Built with Claude through MCP while I learned Unity."
-      ],
-      "how": [
-        {
-          "heading": "Car controller",
-          "text": "CarController.cs is an arcade car built on a Rigidbody. Four suspension rays keep the wheels on the track, and the script handles grip, drift and nitro."
-        },
-        {
-          "heading": "Player input",
-          "text": "PlayerDriver.cs reads the keyboard with Unity's Input System. W and S or the arrow keys control throttle, A and D or the arrows steer, space is the handbrake, left shift is nitro and R resets the car."
-        },
-        {
-          "heading": "AI driver",
-          "text": "AIDriver.cs follows the racing line with pure pursuit. It brakes before corners, based on the safe speed for each corner."
-        },
-        {
-          "heading": "Track and race",
-          "text": "Track.cs stores the closed racing line and a safe speed for each point, based on the radius of the curve. RaceManager.cs moves the race through the states Menu, Countdown, Racing, Paused and Finished."
-        },
-        {
-          "heading": "Camera and HUD",
-          "text": "ChaseCamera.cs has three camera views and shakes the view on impacts. RaceUI.cs builds the HUD and menus in code, so no UI prefab is needed."
-        }
-      ],
-      "visual": {
-        "title": "One race, step by step.",
-        "steps": [
-          {
-            "label": "Keyboard input",
-            "caption": "PlayerDriver reads the keys and sends throttle, steering and nitro to the car."
-          },
-          {
-            "label": "Car physics",
-            "caption": "CarController applies suspension rays, grip, drift and nitro each physics step."
-          },
-          {
-            "label": "Race state",
-            "caption": "RaceManager moves from countdown to racing and counts each car's laps."
-          },
-          {
-            "label": "AI driving",
-            "caption": "AIDriver steers along the racing line and brakes for corners."
-          },
-          {
-            "label": "Finish",
-            "caption": "The first car to complete the set laps is the winner."
-          }
-        ]
-      },
-      "files": {
-        "note": "Shortened: the car, track and texture asset folders are collapsed and their file names are not listed; lock files are left out.",
-        "tree": [
-          {
-            "name": ".gitignore"
-          },
-          {
-            "name": "Assets",
-            "children": [
-              {
-                "name": "Cars",
-                "note": "Third-party car model and texture assets",
-                "children": []
-              },
-              {
-                "name": "DriftTrack",
-                "note": "Track assets: 42 files",
-                "children": []
-              },
-              {
-                "name": "Game",
-                "children": [
-                  {
-                    "name": "Materials",
-                    "note": "14 files",
-                    "children": []
-                  },
-                  {
-                    "name": "Prefabs",
-                    "note": "4 files",
-                    "children": []
-                  },
-                  {
-                    "name": "Scripts",
-                    "children": [
-                      {
-                        "name": "AIDriver.cs",
-                        "note": "AI driver on the racing line"
-                      },
-                      {
-                        "name": "CarController.cs",
-                        "note": "Arcade car: suspension, grip, drift, nitro"
-                      },
-                      {
-                        "name": "ChaseCamera.cs",
-                        "note": "Chase camera views and shake"
-                      },
-                      {
-                        "name": "PlayerDriver.cs",
-                        "note": "Keyboard input for the player car"
-                      },
-                      {
-                        "name": "RaceManager.cs",
-                        "note": "Race states, laps and winner"
-                      },
-                      {
-                        "name": "RaceUI.cs",
-                        "note": "HUD and menus built in code"
-                      },
-                      {
-                        "name": "Track.cs",
-                        "note": "Racing line and safe speeds"
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Textures",
-                    "note": "4 files",
-                    "children": []
-                  },
-                  {
-                    "name": "RaceVolume.asset"
-                  }
-                ]
-              },
-              {
-                "name": "InputSystem_Actions.inputactions",
-                "note": "Input action bindings"
-              },
-              {
-                "name": "Readme.asset"
-              },
-              {
-                "name": "Scenes",
-                "children": [
-                  {
-                    "name": "SampleScene.unity",
-                    "note": "Scene file"
-                  }
-                ]
-              },
-              {
-                "name": "Settings",
-                "note": "Render pipeline and quality settings: 14 files",
-                "children": []
-              },
-              {
-                "name": "TutorialInfo",
-                "note": "Unity package files: 18 files",
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Packages",
-            "children": [
-              {
-                "name": "manifest.json",
-                "note": "Unity package list"
-              }
-            ]
-          },
-          {
-            "name": "ProjectSettings",
-            "note": "Unity project settings files",
-            "children": []
-          }
-        ]
-      },
-      "card": {
-        "meta": "2026",
-        "chip": null,
-        "summary": "A driving game built by driving Unity through Claude and the Model Context Protocol, while learning Unity.",
-        "file": "CarGame.cs",
-        "codeHtml": "<span class=\"tk-c\">// 3D driving game in Unity, 2026</span>\nvar project = new {\n    BuiltWith = <span class=\"tk-s\">\"Claude\"</span>,\n    Through   = <span class=\"tk-s\">\"Model Context Protocol\"</span>,\n    Goal      = <span class=\"tk-s\">\"learning Unity step by step\"</span>,\n    BuildsOn  = <span class=\"tk-s\">\"Blender modelling (Bachelor's)\"</span>\n};"
       }
     },
     {
@@ -1075,31 +958,6 @@
           "text": "Decoder.py splits the cipher text into parts with dissect. It then rearranges the matrix with the key to read the message back."
         }
       ],
-      "visual": {
-        "title": "Encode, then decode.",
-        "steps": [
-          {
-            "label": "Read matrices",
-            "caption": "matrixvariables.py supplies the character and index matrices."
-          },
-          {
-            "label": "Shuffle",
-            "caption": "The encoder shuffles the columns and rows at random."
-          },
-          {
-            "label": "Read positions",
-            "caption": "Characters at the shuffled coordinates are joined into the cipher text."
-          },
-          {
-            "label": "Keep the key",
-            "caption": "The key records the shuffle order, which the decoder needs."
-          },
-          {
-            "label": "Decode",
-            "caption": "The decoder uses the key to rebuild the matrix order and read the message."
-          }
-        ]
-      },
       "files": {
         "note": "The full list of repository files, with no files left out.",
         "tree": [
@@ -1216,31 +1074,6 @@
           "text": "lib/hero-engine.js sets the frame counts, the opening timing and the loop. It plays the picture frames as the page scrolls."
         }
       ],
-      "visual": {
-        "title": "From pictures to scroll.",
-        "steps": [
-          {
-            "label": "Fit the face",
-            "caption": "The bust's face is fitted to my reference picture."
-          },
-          {
-            "label": "Add accessories",
-            "caption": "Headphones and glasses are built from code on the bust."
-          },
-          {
-            "label": "Render frames",
-            "caption": "render.py renders landscape and portrait frames in Blender."
-          },
-          {
-            "label": "Opening sequence",
-            "caption": "Headphones and glasses fall onto the bust, bounce and settle."
-          },
-          {
-            "label": "Scroll playback",
-            "caption": "hero-engine.js plays the frames as the visitor scrolls the page."
-          }
-        ]
-      },
       "files": {
         "note": "Shortened: only the main page files, the frame folders and four source scripts are listed. Other source and asset files are left out.",
         "tree": [

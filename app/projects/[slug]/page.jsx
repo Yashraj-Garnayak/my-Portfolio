@@ -1,12 +1,13 @@
 // Same markup as the page() template in legacy-static/build_projects.py.
 import { notFound } from 'next/navigation';
 import Badges from '@/components/Badges';
-import Walkthrough from '@/components/Walkthrough';
 import { getProjects, getSite } from '@/lib/content';
 import { getMedia } from '@/lib/media';
 import './project.css';
 
-export const dynamic = 'force-dynamic';
+export async function generateStaticParams() {
+  return (await getProjects()).map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -66,17 +67,7 @@ export default async function ProjectPage({ params }) {
           <p className="tagline">{project.tagline}</p>
           <h2 className="sr">Skills used</h2>
           <Badges badges={project.badges} />
-          <p className="actions">
-            <a className="pill" href="#visual">Watch the walkthrough <span aria-hidden="true">↓</span></a>
-            {project.github && <a className="pill ghost" href={project.github}>View on GitHub <span aria-hidden="true">↗</span></a>}
-          </p>
-        </section>
-
-        <section id="visual" aria-labelledby="visual-h">
-          <p className="eyebrow">Video walkthrough</p>
-          <h2 id="visual-h">{project.visual.title}</h2>
-          <p className="lead">An animated diagram of the steps. It is drawn on the page, not a screen recording.</p>
-          <Walkthrough key={slug} steps={project.visual.steps} />
+          {project.github && <p className="actions"><a className="pill ghost" href={project.github}>View on GitHub <span aria-hidden="true">↗</span></a></p>}
         </section>
 
         <section aria-labelledby="about-h">
@@ -84,6 +75,23 @@ export default async function ProjectPage({ params }) {
           <h2 id="about-h">What it <em>is.</em></h2>
           <div className="prose">{project.overview.map((text) => <p key={text}>{text}</p>)}</div>
         </section>
+
+        {media.length > 0 && (
+          <section aria-labelledby="media-h">
+            <p className="eyebrow">Gallery</p>
+            <h2 id="media-h">Photos and <em>videos</em></h2>
+            {project.mediaNote && <p className="lead">{project.mediaNote}</p>}
+            <ul className="gallery">
+              {media.map((item) => (
+                <li key={item.name} className="glass">
+                  {item.type === 'video'
+                    ? <video src={item.url} controls playsInline preload="none" aria-label={altText(item.name)} />
+                    : <a href={item.url}><img src={item.url} alt={altText(item.name)} loading="lazy" /></a>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="how-h">
           <p className="eyebrow">Inside</p>
@@ -102,23 +110,6 @@ export default async function ProjectPage({ params }) {
               <p className="bar"><i /><i /><i />{`${project.slug}/`}</p>
               <div className="tree" tabIndex={0} role="group" aria-label="File list"><Tree nodes={project.files.tree} /></div>
             </div>
-          </section>
-        )}
-
-        {media.length > 0 && (
-          <section aria-labelledby="media-h">
-            <p className="eyebrow">Gallery</p>
-            <h2 id="media-h">Photos and <em>videos</em></h2>
-            {project.mediaNote && <p className="lead">{project.mediaNote}</p>}
-            <ul className="gallery">
-              {media.map((item) => (
-                <li key={item.name} className="glass">
-                  {item.type === 'video'
-                    ? <video src={item.url} controls playsInline preload="metadata" aria-label={altText(item.name)} />
-                    : <a href={item.url}><img src={item.url} alt={altText(item.name)} loading="lazy" /></a>}
-                </li>
-              ))}
-            </ul>
           </section>
         )}
 
