@@ -56,7 +56,7 @@ nav a:hover { color: var(--gold); background: rgb(255 194 26 / .1); }
 .cards a { display: inline-block; margin: .8rem .4rem 0; color: var(--gold); font-weight: 500; }
 /* temporary art taken from the hero render, until real project images exist */
 .thumb { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1.1rem; background: var(--bg) center / cover; }
-.thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .cards > li:nth-child(4n+1) .thumb { background-image: url(/thumbs/1.webp); }
 .cards > li:nth-child(4n+2) .thumb { background-image: url(/thumbs/2.webp); }
 .cards > li:nth-child(4n+3) .thumb { background-image: url(/thumbs/3.webp); }

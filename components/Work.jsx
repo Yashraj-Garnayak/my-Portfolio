@@ -1,12 +1,15 @@
-import { getMedia } from '@/lib/media';
+import { cardMedia, getMedia } from '@/lib/media';
 
-// An added photo or video replaces the CSS frame in the card's picture box.
+// The still picture stays as the card's picture and the video's poster. The video has no autoPlay and
+// preload="none": lib/hero-engine.js plays it only in view and not with reduced motion or Save-Data,
+// so those visitors download nothing. Without JavaScript the still picture shows.
 function Thumb({ media }) {
-  const image = media.find((item) => item.type === 'image');
-  if (image) return <div className="thumb" style={{ backgroundImage: `url("${image.url}")` }} />;
-  const video = media.find((item) => item.type === 'video');
-  // no autoPlay: lib/hero-engine.js plays it unless the visitor asked for reduced motion
-  return <div className="thumb">{video && <video src={video.url} muted loop playsInline preload="metadata" aria-hidden="true" />}</div>;
+  const { image, video } = cardMedia(media);
+  return (
+    <div className="thumb" style={image && { backgroundImage: `url("${image.url}")` }}>
+      {video && <video src={video.url} poster={image?.url} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
+    </div>
+  );
 }
 
 export default async function Work({ site, projects }) {
