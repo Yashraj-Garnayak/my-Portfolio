@@ -7,3 +7,10 @@
 @media (max-height: 500px) {
   #work.deck .cards > li { --pb: .6rem; }
 }
+
+/* A card with no picture (card.picture === false) shows its explanation in the picture box.
+   The id selector beats the nth-child placeholder background in globals.css. Long text scrolls. */
+#work .cards .thumb.words { background: rgb(8 8 12 / .42); overflow-y: auto; padding: .7rem .9rem; font-size: .82rem; line-height: 1.45; color: #d3d4da; }
+#work .cards .thumb.words ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+#work .cards .thumb.words li { position: relative; padding-left: .9rem; }
+#work .cards .thumb.words li::before { content: "›"; position: absolute; left: 0; color: var(--gold); }

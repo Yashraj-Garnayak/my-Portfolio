@@ -22,6 +22,7 @@ export default function AboutScene({ labels }) {
     let seconds = 0;
     let rise = 0;
     let near = false;
+    let written = ''; // the last --rise, so an unchanged value is not written again
 
     const spinning = () => globe && near && rise > .3 && !reduced.matches;
     function frame(now) {
@@ -41,7 +42,8 @@ export default function AboutScene({ labels }) {
     function update() {
       queued = 0;
       rise = Math.min(1, Math.max(0, 1 - about.getBoundingClientRect().top / innerHeight));
-      about.style.setProperty('--rise', rise.toFixed(3));
+      const text = rise.toFixed(3);
+      if (text !== written) about.style.setProperty('--rise', written = text);
       wake();
     }
     const schedule = () => { queued ||= requestAnimationFrame(update); };
@@ -80,7 +82,8 @@ export default function AboutScene({ labels }) {
       if (box.bottom > about.getBoundingClientRect().top) scrollInto(box.top - journey.getBoundingClientRect().top - innerHeight * .3);
     }, options);
 
-    addEventListener('scroll', schedule, { ...options, passive: true });
+    // off screen, --rise is 0 (below) or 1 (above) and the observer above schedules the update that sets it
+    addEventListener('scroll', () => { if (near) schedule(); }, { ...options, passive: true });
     addEventListener('resize', resize, options);
     reduced.addEventListener('change', resize, options);
 

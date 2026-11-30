@@ -39,6 +39,19 @@ const SKILLS = {
   Blender: ['si:blender', null, 'E87D0D', 'b'],
   'English (fluent)': [null, 'EN', 'd6d7dc', 'b'],
   'German (A1, learning, target B1 by end of 2027)': [null, 'DE', 'd6d7dc', 'b'],
+  // extra entries for the project-page skill keys (components/Badges.jsx); the Skills keyboard only reads names from site.json
+  'scikit-learn': ['si:scikitlearn', null, 'F7931E', 'b'],
+  D3: ['si:d3', null, 'F9A03C', 'b'],
+  Flask: ['si:flask', null, '3BABC3', 'b'],
+  MySQL: ['si:mysql', null, '4479A1', 'b'],
+  Unity: ['si:unity', null, '000000', 'b'],
+  'C#': ['dv:csharp-plain', null, '68217A', 'b'], // simple-icons has no C# logo
+  NumPy: ['si:numpy', null, '013243', 'b'],
+  JavaScript: ['si:javascript', null, 'F7DF1E', 'b'],
+  'Next.js': ['si:nextdotjs', null, '000000', 'b'],
+  CSS: ['si:css', null, '663399', 'b'],
+  'Docker Hub': ['si:docker', null, '2496ED', 'b'], // neither set has a Docker Hub logo, so the Docker whale stands in
+  'Amazon ECR': [null, 'ECR', 'FF9900', 'a'], // no ECR logo in either set
 };
 
 async function readIcon(ref) {
@@ -62,7 +75,7 @@ for (const [name, [ref, text, hex, group]] of Object.entries(SKILLS)) {
 const sources = {
   'simple-icons': { version: await version(si), licence: 'CC0-1.0' },
   devicon: { version: await version(dv), licence: 'MIT', notice: mitNotice },
-  note: 'Logos are trademarks of their owners. Only the AWS logo comes from devicon; other paths are from simple-icons.',
+  note: 'Logos are trademarks of their owners. Only the AWS and C# logos come from devicon; other paths are from simple-icons.',
 };
 const out = new URL('../lib/skill-icons.json', import.meta.url);
 await writeFile(out, `${JSON.stringify({ sources, skills })}\n`);

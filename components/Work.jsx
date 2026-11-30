@@ -27,7 +27,10 @@ export default async function Work({ site, projects }) {
           <ul className="cards">
             {projects.map(({ slug, title, github: repo, card, card_explain: explain }, i) => (
               <li key={slug} tabIndex={0}>
-                <Thumb media={media[i]} /><h3>{title}</h3>
+                {card.picture === false
+                  // no picture for this card: the same lines as "What this means", shown in the picture box
+                  ? <div className="thumb words" aria-hidden="true"><ul>{explain.map((line) => <li key={line}>{line}</li>)}</ul></div>
+                  : <Thumb media={media[i]} />}<h3>{title}</h3>
                 <p className="meta">{card.meta}{card.chip && <> <span className="chip">{card.chip}</span></>}</p>
                 <p>{card.summary}</p>
                 <p className="actions">

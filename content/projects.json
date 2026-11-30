@@ -7,6 +7,7 @@
       "kind": "Solo project",
       "github": "https://github.com/Yashraj-Garnayak/predictive-cdn-cache",
       "tagline": "A cache simulator that replays real CDN traffic to compare simple cache rules with a machine-learning policy.",
+      "mediaNote": "The pictures and video below show the live dashboard running on demo data made by the project's own generator, not on the Meta traces.",
       "badges": [
         {
           "name": "Python",
@@ -1139,6 +1140,7 @@
         "meta": "05/2024",
         "chip": null,
         "summary": "A matrix-based encoder and decoder in Python.",
+        "picture": false,
         "file": "matrix_cipher.py",
         "codeHtml": "<span class=\"tk-c\"># 05/2024</span>\nlanguage = <span class=\"tk-s\">\"Python\"</span>\nidea     = <span class=\"tk-s\">\"matrix-based cryptography\"</span>\n\nparts = [\n    <span class=\"tk-s\">\"encoder\"</span>,\n    <span class=\"tk-s\">\"decoder\"</span>,\n]"
       }

@@ -109,6 +109,7 @@ export default async function ProjectPage({ params }) {
           <section aria-labelledby="media-h">
             <p className="eyebrow">Gallery</p>
             <h2 id="media-h">Photos and <em>videos</em></h2>
+            {project.mediaNote && <p className="lead">{project.mediaNote}</p>}
             <ul className="gallery">
               {media.map((item) => (
                 <li key={item.name} className="glass">

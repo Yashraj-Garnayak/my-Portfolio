@@ -6,14 +6,14 @@ import {
   capColours, moveFocus, shortcutIndex, skillInfo, throttle,
 } from '@/lib/keyboard-layout';
 
-const STORE = 'skill-colours';
+const STORE = 'skill-colours-v2';
 const HINT = 'Press a skill';
 
 export default function SkillKeyboard({ skills }) {
   const keys = useMemo(() => skills.map((skill) => ({ skill, ...skillInfo(skill, table.skills) })), [skills]);
   const [mounted, setMounted] = useState(false);
   const [columns, setColumns] = useState(WIDE_COLUMNS);
-  const [mode, setMode] = useState('themed');
+  const [mode, setMode] = useState('brand');
   const [active, setActive] = useState(0);
   const [is3d, setIs3d] = useState(false);
   const [hovered, setHovered] = useState(null);
@@ -48,7 +48,7 @@ export default function SkillKeyboard({ skills }) {
   useEffect(() => {
     setMounted(true);
     try {
-      if (localStorage.getItem(STORE) === 'brand') setMode('brand');
+      if (localStorage.getItem(STORE) === 'themed') setMode('themed');
     } catch { /* storage blocked: the switch still works for this visit */ }
     const narrow = matchMedia('(max-width: 759px)');
     const apply = () => setColumns(narrow.matches ? NARROW_COLUMNS : WIDE_COLUMNS);
