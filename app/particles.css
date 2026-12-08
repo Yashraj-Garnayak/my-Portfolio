@@ -1,5 +1,5 @@
 .hp-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-html.particles #c { visibility: hidden; }
+html.particles #c, html.particles .name, html.particles .role { visibility: hidden; }
 .hp-toggle { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9; min-height: 44px; min-width: 44px; padding: 0 1.1rem; border-radius: 99px; background: #07070a; color: #d6d7dc; border: 1px solid #d6d7dc; font: inherit; font-size: .85rem; cursor: pointer; transition: opacity .3s, visibility 0s 0s, color .2s, border-color .2s; }
 .hp-toggle[aria-pressed="true"] { color: #ffc21a; border-color: #ffc21a; }
 .hp-toggle:focus-visible { outline: 2px solid #ffc21a; outline-offset: 3px; }
