@@ -7,6 +7,24 @@ import '../app/particles.css';
 const COLORS = ['#00ff41', '#ffffff'], TRAIL = 14, ALPHAS = [0.3, 0.5, 0.75, 1], MQ = '(hover: hover) and (pointer: fine) and (min-width: 600px) and (orientation: landscape) and (prefers-reduced-motion: no-preference)';
 const LETTERS = [...new Set((site.name + site.role).toUpperCase().replace(/[^A-Z]/g, ''))].join('');
 
+// Synthesized techno/metal hit (no audio files): inharmonic square partials through a bandpass + a low kick thump.
+// The AudioContext is created in the toggle's click handler, because browsers only allow sound after a click.
+let audio = null, lastPing = 0;
+const NOTES = [55, 65.4, 73.4, 82.4, 98, 110]; // low minor-pentatonic roots
+function ping(hit) {
+  if (!audio || audio.state !== 'running' || !hit) return;
+  const t = audio.currentTime; if (t - lastPing < 0.09) return; lastPing = t;
+  const vol = Math.min(0.12, 0.03 + hit / 4000), g = audio.createGain(), f = audio.createBiquadFilter();
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28); g.connect(audio.destination);
+  f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 2200; f.Q.value = 6; f.connect(g);
+  const base = NOTES[Math.floor(Math.random() * NOTES.length)] * 4;
+  for (const r of [1, 1.51, 2.76, 4.1]) { const o = audio.createOscillator(); o.type = 'square'; o.frequency.value = base * r; o.connect(f); o.start(t); o.stop(t + 0.3); }
+  const k = audio.createOscillator(), kg = audio.createGain();
+  k.frequency.setValueAtTime(130, t); k.frequency.exponentialRampToValueAtTime(40, t + 0.15);
+  kg.gain.setValueAtTime(vol * 1.5, t); kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  k.connect(kg); kg.connect(audio.destination); k.start(t); k.stop(t + 0.18);
+}
+
 export default function HeroParticles() {
   const [ok, setOk] = useState(false);
   const [on, setOn] = useState(false);
@@ -61,7 +79,7 @@ export default function HeroParticles() {
       if (!vis || root.classList.contains('glassing')) return; // resumes via wake()
       raf = requestAnimationFrame(frame); // the rain keeps falling while the mode is on and visible
       if (now - last < 33) return; last = now; // about 30 fps is enough for rain
-      if (ptr) { pushFrom(s, buildHash(s.x, s.y, n, 40, W, H), ptr.x, ptr.y, 260, 10); ptr = null; } // wide push, only on pointer movement
+      if (ptr) { ping(pushFrom(s, buildHash(s.x, s.y, n, 40, W, H), ptr.x, ptr.y, 260, 10)); ptr = null; } // wide push, only on pointer movement
       springStep(s, n, 0.012, 0.95); // soft spring and high damping: slow, long scatter and return
       draw(now);
     };
@@ -141,5 +159,5 @@ export default function HeroParticles() {
   }, [ok, on]);
 
   if (!ok) return null;
-  return <button type="button" className={`hp-toggle${away ? ' hide' : ''}`} aria-pressed={on} onClick={() => setOn((v) => !v)}>Letter particles</button>;
+  return <button type="button" className={`hp-toggle${away ? ' hide' : ''}`} aria-pressed={on} onClick={() => { if (!on) { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } setOn((v) => !v); }}>Letter particles</button>;
 }
