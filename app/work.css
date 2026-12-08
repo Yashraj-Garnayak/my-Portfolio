@@ -14,3 +14,44 @@
 #work .cards .thumb.words ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
 #work .cards .thumb.words li { position: relative; padding-left: .9rem; }
 #work .cards .thumb.words li::before { content: "›"; position: absolute; left: 0; color: var(--gold); }
+
+/* ---------- Liquid Glass cards: tokens read by the WebGL shader (unitless px, parseFloat) ---------- */
+#work.deck { --lg-card-bevel: 18; --lg-card-refract: 12; --lg-card-ca: .05; --lg-card-frost: 1.5; --lg-radius-card: 32;
+  --glass-card-inner: inset 0 0 22px 2px rgb(0 0 0 / .26), inset 0 -16px 26px -18px rgb(0 0 0 / .42); }
+@media (max-width: 1024px) { #work.deck { --lg-card-bevel: 15; --lg-card-refract: 10; --lg-radius-card: 30; } }
+@media (max-width: 760px), (orientation: portrait) { #work.deck { --lg-card-bevel: 13; --lg-card-refract: 8; --lg-card-frost: 1.2; --lg-radius-card: 28; } }
+@media (max-height: 500px) { #work.deck { --lg-card-bevel: 11; --lg-card-refract: 7; --lg-radius-card: 22; } }
+
+/* Only once the canvas has drawn (html.lglass): the shader refracts the artwork, so no backdrop-filter here.
+   Dark floor stays (~.28) for text contrast; reflections are low-alpha gradients behind the DOM text. */
+html.lglass #work.deck .cards > li { border-radius: calc(var(--lg-radius-card) * 1px);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / .07), transparent 22%),
+    radial-gradient(90% 28% at 18% 0%, rgb(255 255 255 / .09), transparent 70%),
+    linear-gradient(0deg, rgb(255 255 255 / .035), transparent 30%),
+    rgb(18 18 24 / .28);
+  box-shadow: var(--glass-inner), var(--glass-card-inner), var(--glass-depth);
+  transition: box-shadow .35s ease, border-color .35s ease; }
+html.lglass #work.deck .cards > li::before { border-radius: inherit; opacity: .8; transition: opacity .35s ease; }
+/* hover / focus: brighter edge and deeper shadow, matching the JS distortion spring */
+html.lglass #work.deck .cards > li.front:hover, html.lglass #work.deck .cards > li.front:focus-within {
+  box-shadow: var(--glass-inner), var(--glass-card-inner), var(--glass-depth), 0 0 0 1px rgb(255 255 255 / .1), 0 18px 44px -18px rgb(0 0 0 / .7); }
+html.lglass #work.deck .cards > li.front:hover::before, html.lglass #work.deck .cards > li.front:focus-within::before,
+html.lglass #work.deck.row .cards > li:hover::before, html.lglass #work.deck.row .cards > li:has(:focus-visible)::before { opacity: 1; }
+/* row mode: keep the existing pop (transform) and the gold glow; box-shadow adds the glass layers */
+html.lglass #work.deck.row .cards > li { transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .3s, box-shadow .35s ease, border-color .35s ease; }
+html.lglass #work.deck.row .cards > li:hover, html.lglass #work.deck.row .cards > li:has(:focus-visible), html.lglass #work.deck.row .cards > li:focus-visible {
+  box-shadow: var(--glass-inner), var(--glass-card-inner), var(--glass-depth), 0 0 44px -14px rgb(255 194 26 / .7); }
+
+/* fallbacks must still win over the rules above when .lglass is on */
+@media (prefers-reduced-transparency: reduce) {
+  html.lglass #work.deck .cards > li { background: var(--panel); }
+}
+@media (prefers-contrast: more) {
+  html.lglass #work.deck .cards > li { background: var(--panel); border: 1px solid var(--silver); box-shadow: none; }
+  html.lglass #work.deck .cards > li::before { display: none; }
+}
+@media (forced-colors: active) {
+  html.lglass #work.deck .cards > li { background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+  html.lglass #work.deck .cards > li::before { display: none; }
+}

@@ -98,3 +98,12 @@ html.glassing .beats .block, html.glassing .beats .block .copy > .cta { pointer-
 @media (max-height: 500px) and (orientation: portrait) {
   html.scrub .block { width: auto; }
 }
+
+/* Best effort: a scroll that ends near the last block settles on it; browsers may still let a long flick pass.
+   Proximity only, never mandatory: it nudges a scroll that ends near p = .94 (middle of #s3,
+   the CTA is on from .92); the engine's range is 700vh - 100svh. Only in scroll mode, so reduced motion, Save-Data and no JS get none. */
+html.scrub { scroll-snap-type: y proximity; }
+html.scrub #hero { position: relative; }
+html.scrub .snap-s3 { position: absolute; left: 0; top: calc((700vh - 100vh) * .94); top: calc((700vh - 100svh) * .94); width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+.avail { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .3rem; font-size: .9rem; color: var(--silver); }
+@media (orientation: portrait) { .avail { font-size: .8rem; margin-top: .5rem; } }

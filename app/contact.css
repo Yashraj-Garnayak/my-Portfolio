@@ -38,3 +38,14 @@
   #contact .pill.big { max-width: 100%; font-size: clamp(.75rem, 3.8vw, 1rem); }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* logo links: 44px targets, gold on hover and keyboard focus */
+#contact .links { gap: .75rem; }
+#contact .links .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--silver); transition: color .2s; }
+#contact .links .icon-link svg { width: 26px; height: 26px; }
+#contact .links .icon-link:hover { color: var(--gold); }
+#contact .links .icon-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; color: var(--gold); }
+@media (forced-colors: active) {
+  #contact .links .icon-link { color: LinkText; forced-color-adjust: auto; }
+  #contact .links .icon-link:hover, #contact .links .icon-link:focus-visible { color: Highlight; }
+}

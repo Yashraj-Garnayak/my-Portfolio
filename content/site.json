@@ -2,6 +2,11 @@
   "name": "Yashraj Ayaskanta Garnayak",
   "shortName": "Yashraj Garnayak",
   "role": "Cloud & DevOps Engineer",
+  "availability": {
+    "_note": "Owner must confirm before showing",
+    "hours": { "text": "", "confirmed": false },
+    "visa": { "text": "", "confirmed": false }
+  },
   "description": "Yashraj Ayaskanta Garnayak, Cloud and DevOps Engineer in Frankfurt am Main.",
   "email": "yashrajgarnayak.lev@gmail.com",
   "links": [

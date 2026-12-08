@@ -1,6 +1,11 @@
+import HeroParticles from './HeroParticles.jsx';
+
 export default function Hero({ site }) {
+  const shown = Object.entries(site.availability ?? {}).filter(([, v]) => v && v.confirmed && v.text).map(([key, v]) => [key, v.text]);
   return (
     <section id="hero" aria-label="Introduction">
+      {/* scroll-snap point inside the "Open to Werkstudent roles" block (p about .94); see hero.css */}
+      <span className="snap-s3" aria-hidden="true" />
       <div className="stage">
         {/* first in the stage, so the picture is painted over it */}
         <h1 className="name">{site.name.split(' ').map((word) => <span key={word}>{word} </span>)}</h1>
@@ -13,6 +18,7 @@ export default function Hero({ site }) {
         {/* the non-breaking space makes the role wrap as "Cloud &" / "DevOps" / "Engineer" */}
         <p className="role">{site.role.replace(' &', ' &')}</p>
         <p className="cue" aria-hidden="true">Scroll<span /></p>
+        <HeroParticles />
       </div>
       {/* shown one at a time over the rope part of the scroll; stacked below the picture without JavaScript */}
       <div className="beats">
@@ -28,6 +34,8 @@ export default function Hero({ site }) {
             <p className="chip">Right now</p>
             <h2>Open to Werkstudent roles in <em>Cloud &amp; DevOps.</em></h2>
             <p>Based in Frankfurt am Main. Writing beginner-friendly DevOps guides on Hashnode.</p>
+            {/* owner-confirmed facts only (content/site.json "availability"); empty or unconfirmed lines are not rendered */}
+            {shown.length > 0 && <ul className="avail">{shown.map(([key, text]) => <li key={key}>{text}</li>)}</ul>}
             <a className="pill cta" href="#contact">Get in touch <span className="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>

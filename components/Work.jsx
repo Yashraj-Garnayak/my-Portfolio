@@ -1,3 +1,4 @@
+import WorkGlass from './WorkGlass';
 import { cardMedia, getMedia } from '@/lib/media';
 
 // The still picture stays as the card's picture and the video's poster. The video has no autoPlay and
@@ -18,6 +19,7 @@ export default async function Work({ site, projects }) {
   return (
     <section id="work" aria-labelledby="work-h">
       <div className="pin">
+        <WorkGlass />
         <div className="glass" aria-hidden="true" />
         <div className="head reveal">
           <p className="eyebrow">Work</p>
